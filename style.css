@@ -1,0 +1,316 @@
+/* ==========================================
+   Zee Home Thailand.com - Dark Style System
+   Powered by Sky Best GM
+   ========================================== */
+
+   :root {
+    --bg-dark-base: #0F172A;
+    --bg-dark-card: #1E293B;
+    --border-dark: #334155;
+    --neon-emerald: #10B981;
+    --neon-emerald-hover: #059669;
+    --electric-gold: #F59E0B;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+}
+
+/* Base Reset & Global Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background-color: var(--bg-dark-base);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    line-height: 1.6;
+}
+
+/* Header Styling */
+header {
+    background-color: var(--bg-dark-card);
+    border-bottom: 1px solid var(--border-dark);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--neon-emerald);
+}
+
+.logo-badge {
+    font-size: 0.75rem;
+    background-color: var(--electric-gold);
+    color: var(--bg-dark-base);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-weight: 700;
+    margin-left: 0.5rem;
+}
+
+nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 400;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--neon-emerald);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--neon-emerald);
+    color: var(--bg-dark-base);
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+}
+
+.btn-primary:hover {
+    background-color: var(--neon-emerald-hover);
+    transform: translateY(-1px);
+}
+
+/* Layout Main Container */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    width: 100%;
+    flex-grow: 1;
+}
+
+@media (min-width: 1024px) {
+    main {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Sidebar & Cards Components */
+.sidebar {
+    grid-column: span 1;
+}
+
+.content-feed {
+    grid-column: span 3;
+}
+
+.card {
+    background-color: var(--bg-dark-card);
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    margin-bottom: 1.5rem;
+    transition: border-color 0.2s ease;
+}
+
+.card:hover {
+    border-color: var(--neon-emerald);
+}
+
+/* Search Bar Box */
+.search-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+    .search-box {
+        flex-direction: row;
+    }
+}
+
+.search-input, .search-select {
+    background-color: #0B0F19;
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    outline: none;
+    font-family: 'Prompt', sans-serif;
+}
+
+.search-input:focus, .search-select:focus {
+    border-color: var(--neon-emerald);
+}
+
+.search-input {
+    flex-grow: 1;
+}
+
+/* Property Grid Feed */
+.property-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .property-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.property-card {
+    background-color: var(--bg-dark-card);
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+}
+
+.property-card:hover {
+    border-color: var(--neon-emerald);
+    transform: translateY(-2px);
+}
+
+.property-img-placeholder {
+    height: 200px;
+    background-color: #0B0F19;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    position: relative;
+}
+
+.badge-vip {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: var(--electric-gold);
+    color: var(--bg-dark-base);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.property-details {
+    padding: 1.25rem;
+}
+
+.property-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-main);
+    transition: color 0.2s ease;
+}
+
+.property-card:hover .property-title {
+    color: var(--neon-emerald);
+}
+
+.property-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--neon-emerald);
+}
+
+/* Footer Styling */
+footer {
+    background-color: var(--bg-dark-card);
+    border-top: 1px solid var(--border-dark);
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+@media print {
+    /* ซ่อนทุกอย่างบนหน้าเว็บทั้งหมด */
+    body * {
+        visibility: hidden;
+    }
+    
+    /* แสดงเฉพาะ Modal และเนื้อหาข้างในใบเสร็จเท่านั้น */
+    #receiptModal, #receiptModal * {
+        visibility: visible;
+    }
+    
+    /* ดึงกล่องใบเสร็จมาแปะไว้มุมซ้ายบนตอนพิมพ์ */
+    #receiptModal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: white !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* ซ่อนปุ่มกด (ปุ่มพิมพ์/ปุ่มปิด) ตอนสั่งปริ้นท์จริง */
+    #receiptModal button {
+        display: none !important;
+    }
+}
+@media print {
+    /* ซ่อนทุกอย่างบนบอดี้ ยกเว้น modal ใบเสร็จ */
+    body > *:not(#receiptModal) {
+        display: none !important;
+    }
+
+    #receiptModal {
+        position: fixed !important;
+        inset: 0 !important;
+        background-color: white !important;
+        z-index: 99999 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    /* ทำให้การ์ดใบเสร็จเด่นชัด ไม่ติดขอบดำทึบเวลาพิมพ์ */
+    #receiptModal > div {
+        background-color: white !important;
+        border: 2px solid #000 !important;
+        color: black !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 400px !important;
+    }
+
+    #receiptModal span, #receiptModal h2, #receiptModal p {
+        color: black !important;
+    }
+    
+    #receiptModal .text-electricGold, #receiptModal .text-neonEmerald {
+        color: #111 !important;
+        font-weight: bold;
+    }
+}
+
