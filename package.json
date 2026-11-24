@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "sharp": "^0.35.5"
+  },
+  "scripts": {
+    "build": "node remove-comments.js"
+  }
+}
+

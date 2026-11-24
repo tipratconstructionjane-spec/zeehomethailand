@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zee Home Thailand.com | ศูนย์รวมบ้านมือสองและอสังหาฯ พรีเมียม</title>
-    <!-- Google Fonts & Tailwind CSS CDN -->
+    
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -30,99 +30,157 @@
     </style>
 </head>
 <body class="bg-darkBase min-h-screen flex flex-col justify-between">
-
-    <!-- 🌐 Header / Navigation Bar -->
+  
     <header class="bg-darkCard border-b border-slate-800 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            
             <div class="flex items-center space-x-2">
                 <span class="text-2xl font-bold tracking-wider text-neonEmerald">ZEE HOME</span>
-                <span class="text-xs bg-electricGold text-darkBase px-2 py-0.5 rounded font-bold">THAILAND.COM</span>
+                <span class="text-xs bg-electricGold text-darkBase px-2 py-0.5 rounded font-bold">THAILAND</span>
             </div>
+    
+            
             <nav class="hidden md:flex space-x-6 text-sm font-medium">
                 <a href="#" class="hover:text-neonEmerald transition">หน้าแรก</a>
                 <a href="#" class="hover:text-neonEmerald transition">ค้นหาบ้าน</a>
                 <a href="#" class="hover:text-neonEmerald transition">กระดานถามตอบ</a>
                 <a href="#" class="hover:text-neonEmerald transition">แพ็กเกจ VIP</a>
             </nav>
-            <div>
-                <a href="#" class="bg-neonEmerald text-darkBase font-bold px-4 py-2 rounded-lg hover:bg-emerald-400 transition shadow-lg shadow-emerald-900/50">
-                    + ลงประกาศฟรี / VIP
+    
+            
+            <div class="flex items-center space-x-2">
+                
+                <div class="bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-lg text-xs flex items-center space-x-1.5 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-neonEmerald animate-pulse"></span>
+                    <span class="text-slate-300">เข้าชม: <strong id="visitor-count" class="text-neonEmerald">2,239</strong></span>
+                </div>  
+                
+                <a id="contact-btn" href="https://line.me/ti/p/mcVEpX7Xcx" target="_blank" class="bg-neonEmerald text-darkBase font-bold px-3 py-1.5 rounded-lg text-xs md:text-sm hover:bg-neonEmerald/80 transition shadow flex items-center space-x-1">
+                    <span>💬 ฝากขาย</span>
                 </a>
             </div>
         </div>
-    </header>
+    </header>    
 
-    <!-- 🏗️ Main Layout Container -->
-    <main class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-4 gap-6 w-full flex-grow">
+    
+    <main class="max-w-7xl mx-auto px-3 sm:px-4 py-8 grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6 w-full flex-grow">
 
-       <!-- 📌 Sidebar ฝั่งซ้าย: โฆษณา 3 ช่อง + กระดานถามตอบ -->
+       
 <aside class="lg:col-span-1 space-y-6">
     
-    <!-- 💼 พื้นที่โฆษณา ช่องที่ 1: Sidebar Banner (บนสุด) -->
-    <div class="bg-darkCard border border-electricGold/50 rounded-xl p-4 shadow-xl text-center relative overflow-hidden">
-        <span class="absolute top-0 right-0 bg-electricGold text-darkBase text-[10px] font-bold px-2 py-0.5 rounded-bl">AD #1</span>
-        <span class="text-xs text-electricGold font-semibold uppercase tracking-widest">พื้นที่สปอนเซอร์ #1</span>
-        <!-- จุดที่เราเพิ่ม id="sponsorBannerDisplayArea" เพื่อมารับรูปโฆษณาครับเพื่อน -->
-    <div id="SidebarSlot1" class="h-36 bg-slate-900 rounded-lg mt-3 flex flex-col items-center justify-center border border-slate-800 overflow-hidden relative">
-        <span class="text-electricGold font-bold text-xs mb-1">🎯 Top Sidebar Slot</span>
-        <span class="text-[10px] text-slate-400">ขนาด 300x250 px</span>
-        <span class="mt-2 bg-electricGold/20 text-electricGold px-2 py-0.5 rounded font-bold text-[9px]">พื้นที่ว่างรอสปอนเซอร์</span>
-    </div>
+   
+    <div class="bg-darkCard border border-cyan-500/55 rounded-xl p-3 shadow-[0_0_15px_rgba(6,182,212,0.15)] relative">
+        <span class="absolute top-0 right-0 bg-cyan-400 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-bl-lg rounded-tr-xl z-10">VIP</span>
+        <span class="text-xs text-cyan-300 font-semibold block flex items-center gap-1 mb-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            บริการรับเขียนโปรแกรมและพัฒนาเว็บไซต์
+        </span>
+    
+        <a href="https://line.me/ti/p/mcVEpX7Xcx" target="_blank" class="block overflow-hidden rounded-lg relative group">
+            <video src="images/vdo-123456789.mp4" autoplay loop muted playsinline class="w-full h-[250px] object-cover"></video>
+            
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent flex flex-col justify-end p-3">
+                <span class="text-[10px] tracking-widest text-cyan-400 font-mono uppercase">WEB DEVELOPMENT</span>
+                <h4 class="text-base font-bold text-white tracking-wide group-hover:text-cyan-300 transition-colors">Zenith Code Studio</h4>
+                <p class="text-[11px] text-slate-300 mt-0.5 line-clamp-2">รับเขียน โปรแกรมและทำเว็บไซต์ ทุกแนว เริ่มต้นจากศูนย์จนใช้งานจริง เริ่มต้นที่ 5,900 ฿ ทุกระบบจบที่เรา </p>
+            </div>
+        </a>
+    </div>    
+
+<div class="bg-darkCard border border-blue-500/55 rounded-xl p-3 shadow-[0_0_15px_rgba(59,130,246,0.15)] relative overflow-hidden space-y-2 group">
+    
+    <span class="absolute top-0 right-0 bg-blue-500 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-bl shadow-md z-10 tracking-wider">STOCK POS</span>
+    
+    <span class="text-xs text-blue-300 font-semibold block flex items-center gap-1">
+        <span class="inline-block w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+        ระบบจัดการสต็อกหน้าร้าน
+    </span>
+    
+    
+    <a href="https://holy-credit-d06f.tipratconstruction-jane.workers.dev/" target="_blank" class="block overflow-hidden rounded-lg mt-2 relative">
+        
+        <img src="#" alt="Stock POS Banner" class="w-full h-[250px] object-cover rounded-lg transition-transform duration-500 group-hover:scale-105">
+        
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent flex flex-col justify-end p-4">
+            <span class="text-[10px] tracking-widest text-blue-400 font-mono uppercase">Inventory & POS System</span>
+            <h4 class="text-base font-bold text-white tracking-wide group-hover:text-blue-300 transition-colors">Stock POS Pro</h4>
+            <p class="text-[11px] text-slate-300 mt-0.5 line-clamp-2">ระบบจัดการคลังสินค้าและแคชเชียร์อัจฉริยะ แม่นยำ รวดเร็ว</p>
+        </div>
+    </a>
 </div>
 
 
-    <!-- 💼 พื้นที่โฆษณา ช่องที่ 2: Sidebar Banner (ตรงกลาง) -->
-    <div class="bg-darkCard border border-slate-700 rounded-xl p-4 shadow-xl text-center relative overflow-hidden">
-        <span class="absolute top-0 right-0 bg-slate-700 text-slate-200 text-[10px] font-bold px-2 py-0.5 rounded-bl">AD #2</span>
-        <span class="text-xs text-slate-300 font-semibold uppercase tracking-widest">พื้นที่สปอนเซอร์ #2</span>
-        <div id="SidebarSlot2" class="h-36 bg-slate-900 rounded-lg mt-3 flex flex-col items-center justify-center border border-slate-800 overflow-hidden relative"></div>
-            <span class="text-slate-200 font-bold text-xs mb-1">🎯 Middle Sidebar Slot</span>
-            <span class="text-[10px] text-slate-400">ขนาด 300x250 px</span>
-            <span class="mt-2 bg-slate-800 text-slate-300 px-2 py-0.5 rounded font-bold text-[9px]">ว่างพร้อมจอง</span>
+<div class="bg-darkCard border border-purple-500/55 rounded-xl p-3 shadow-[0_0_15px_rgba(168,85,247,0.15)] relative overflow-hidden space-y-2 group">
+    
+    <span class="absolute top-0 right-0 bg-purple-500 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-bl shadow-md z-10 tracking-wider">TABLEQR</span>
+    
+    <span class="text-xs text-purple-300 font-semibold block flex items-center gap-1">
+        <span class="inline-block w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+        ระบบสแกนสั่งอาหารที่โต๊ะ
+    </span>
+    
+    
+    <a href="https://lucky-lab-8f75.tipratconstruction-jane.workers.dev/" target="_blank" class="block overflow-hidden rounded-lg mt-2 relative">
+        
+        <img src="#" alt="TableQR Order Banner" class="w-full h-[250px] object-cover rounded-lg transition-transform duration-500 group-hover:scale-105">
+        
+        
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent flex flex-col justify-end p-4">
+            <span class="text-[10px] tracking-widest text-purple-400 font-mono uppercase">Smart Restaurant Solution</span>
+            <h4 class="text-base font-bold text-white tracking-wide group-hover:text-purple-300 transition-colors">TableQR Order</h4>
+            <p class="text-[11px] text-slate-300 mt-0.5 line-clamp-2">แอปสแกน QR Code สั่งอาหารที่โต๊ะ รวดเร็ว ทันสมัย ไร้รอยต่อ</p>
         </div>
-    </div>
+    </a>
+</div>
 
-    <!-- 💼 พื้นที่โฆษณา ช่องที่ 3: Sidebar Banner (ด้านล่าง) -->
-    <div class="bg-darkCard border border-slate-700 rounded-xl p-4 shadow-xl text-center relative overflow-hidden">
-        <span class="absolute top-0 right-0 bg-slate-700 text-slate-200 text-[10px] font-bold px-2 py-0.5 rounded-bl">AD #3</span>
-        <span class="text-xs text-slate-300 font-semibold uppercase tracking-widest">พื้นที่สปอนเซอร์ #3</span>
-        <div id="SidebarSlot3" class="h-36 bg-slate-900 rounded-lg mt-3 flex flex-col items-center justify-center border border-slate-800 overflow-hidden relative"></div>
-            <span class="text-slate-200 font-bold text-xs mb-1">🎯 Bottom Sidebar Slot</span>
-            <span class="text-[10px] text-slate-400">ขนาด 300x250 px</span>
-            <span class="mt-2 bg-slate-800 text-slate-300 px-2 py-0.5 rounded font-bold text-[9px]">ว่างพร้อมจอง</span>
-        </div>
-    </div>
 
-    <!-- 💬 กระดานถาม-ตอบ -->
-    <div class="bg-darkCard border border-slate-800 rounded-xl p-4 shadow-xl">
-        <h3 class="text-lg font-bold text-electricGold mb-3 flex items-center gap-2">
-            💬 กระดานถาม-ตอบ
-        </h3>
-        <ul class="space-y-3 text-sm text-slate-300">
-            <li class="border-b border-slate-700/50 pb-2">
-                <a href="#" class="hover:text-neonEmerald transition block font-medium">กู้บ้านร่วมกับแฟน เลิกกันทำไงดี?</a>
-                <span class="text-xs text-slate-500">12 ความคิดเห็น</span>
-            </li>
-            <li class="border-b border-slate-700/50 pb-2">
-                <a href="#" class="hover:text-neonEmerald transition block font-medium">รีวิวรีโนเวทบ้านมือสอง 20 ปี งบหลักแสน</a>
-                <span class="text-xs text-slate-500">25 ความคิดเห็น</span>
-            </li>
-            <li>
-                <a href="#" class="hover:text-neonEmerald transition block font-medium">ดอกเบี้ยบ้านธนาคารไหนโอเคสุดตอนนี้?</a>
-                <span class="text-xs text-slate-500">8 ความคิดเห็น</span>
-            </li>
-        </ul>
-        <button class="w-full mt-4 bg-slate-800 hover:bg-slate-700 text-xs font-semibold py-2 rounded text-center border border-slate-700 transition">
-            ตั้งกระทู้คำถามใหม่
-        </button>
-    </div>
+<div class="bg-darkCard border border-slate-800 rounded-xl p-4 shadow-xl">
+    <h3 class="text-lg font-bold text-electricGold mb-3 flex items-center gap-2">
+        💬 กระดานถาม-ตอบ
+    </h3>
+    <ul class="space-y-3 text-sm text-slate-300">
+        <li class="border-b border-slate-700/50 pb-2">
+            <a href="#" class="hover:text-neonEmerald transition block font-medium">กู้บ้านร่วมกับแฟน เลิกกันทำไงดี?</a>
+            <span class="text-xs text-slate-500">12 ความคิดเห็น</span>
+        </li>
+        <li class="border-b border-slate-700/50 pb-2">
+            <a href="#" class="hover:text-neonEmerald transition block font-medium">รีวิวรีโนเวทบ้านมือสอง 20 ปี งบหลักแสน</a>
+            <span class="text-xs text-slate-500">25 ความคิดเห็น</span>
+        </li>
+        <li>
+            <a href="#" class="hover:text-neonEmerald transition block font-medium">ดอกเบี้ยบ้านธนาคารไหนโอเคสุดตอนนี้?</a>
+            <span class="text-xs text-slate-500">8 ความคิดเห็น</span>
+        </li>
+    </ul>
+    <button class="w-full mt-4 bg-slate-800 hover:bg-slate-700 text-xs font-semibold py-2 rounded text-center border border-slate-700 transition">
+        ตั้งกระทู้คำถามใหม่
+    </button>
+</div>
 
+
+<div class="bg-darkCard border border-slate-700 rounded-xl p-3 shadow-xl relative overflow-hidden space-y-2">
+    <span class="absolute top-0 right-0 bg-slate-700 text-slate-200 text-[10px] font-bold px-2 py-0.5 rounded-bl">AD #4</span>
+    <span class="text-xs text-slate-300 font-semibold block">📍 พื้นที่สปอนเซอร์ #4</span>
+        
+    <a href="https://line.me/ti/p/mcVEpX7Xcx" target="_blank" class="block overflow-hidden rounded-lg mt-2">
+      <img src="./images/your-banner-4.webp" alt="Sponsor Banner 4" class="w-full h-[250px] object-cover rounded-lg transition-transform duration-300 hover:scale-105">
+   </a>
+</div>
+
+<div class="bg-darkCard border border-slate-700 rounded-xl p-3 shadow-xl relative overflow-hidden space-y-2">
+    <span class="absolute top-0 right-0 bg-slate-700 text-slate-200 text-[10px] font-bold px-2 py-0.5 rounded-bl">AD #5</span>
+    <span class="text-xs text-slate-300 font-semibold block">📍 พื้นที่สปอนเซอร์ #5</span>
+       
+    <a href="https://line.me/ti/p/mcVEpX7Xcx" target="_blank" class="block overflow-hidden rounded-lg mt-2">
+      <img src="./images/your-banner-5.webp" alt="Sponsor Banner 5" class="w-full h-[250px] object-cover rounded-lg transition-transform duration-300 hover:scale-105">
+   </a>
+</div>
 </aside>
 
-        <!-- 🏠 โซนตรงกลาง (Center Feed): พระเอกของเรา -->
+        
         <section class="lg:col-span-3 space-y-6">
 
-            <!-- 🌐 พื้นที่แสดงผลภาพหน้าปกเว็บไซต์หลัก (Hero Cover) -->
+            
             <div id="websiteCoverDisplay" class="bg-darkCard border border-slate-800 rounded-xl overflow-hidden shadow-2xl">
                 <div class="relative">
                     <img id="activeCoverImage" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop" alt="Website Cover" class="w-full h-64 md:h-80 object-cover">
@@ -131,10 +189,10 @@
                     </div>
                 </div>
             </div>
-           
-            <!-- กล่องค้นหาอัจฉริยะ Smart Search -->
+         
+            
             <div class="bg-darkCard border border-slate-800 rounded-xl p-4 shadow-xl flex flex-col md:flex-row gap-3">
-                <input type="text" placeholder="พิมพ์ทำเล, ชื่อโครงการ, หรือประเภทบ้าน..." class="flex-grow bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-neonEmerald text-slate-100">
+                <input type="text" placeholder="พิมพ์ทำเล, ชื่อโครงการ, หรือประเภทบ้าน/คอนโด..." class="flex-grow bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-neonEmerald text-slate-100">
                 <select class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-neonEmerald text-slate-100">
                     <option value="all">ทุกระดับราคา</option>
                     <option value="under-2">ต่ำกว่า 2 ล้านบาท</option>
@@ -146,407 +204,130 @@
                 </button>
             </div>
 
-            <!-- รายการบ้าน (Feed Grid) -->
-            <div id="property-container" class="property-grid grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- ข้อมูลบ้านตัวอย่าง 1 -->
-                <div class="bg-darkCard border border-slate-800 rounded-xl p-4 shadow-xl">
-                    <span class="text-xs bg-electricGold/20 text-electricGold px-2.5 py-1 rounded font-bold">⭐ HOT VIP DEAL</span>
-                    <h4 class="text-lg font-bold text-slate-100 mt-2"></h4>
-                    <p class="text-xs text-slate-400 mt-1"></p>
-                    <div class="flex justify-between items-center mt-4">
-                        <span class="text-lg font-bold text-neonEmerald"></span>
-                        <button onclick="alert" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-4 py-2 rounded-lg border border-slate-700">ดูรายละเอียด</button>
-                    </div>
-                </div>
-                <!-- ข้อมูลบ้านตัวอย่าง 2 -->
-                <div class="bg-darkCard border border-slate-800 rounded-xl p-4 shadow-xl">
-                    <span class="text-xs bg-electricGold/20 text-electricGold px-2.5 py-1 rounded font-bold">⭐ HOT VIP DEAL</span>
-                    <h4 class="text-lg font-bold text-slate-100 mt-2"></h4>
-                    <p class="text-xs text-slate-400 mt-1"></p>
-                    <div class="flex justify-between items-center mt-4">
-                        <span class="text-lg font-bold text-neonEmerald"></span>
-                        <button onclick="alert" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-4 py-2 rounded-lg border border-slate-700">ดูรายละเอียด</button>
-                    </div>
-                </div>
+            
+            <div id="vipListingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 my-6">
+              
             </div>
-            <!-- 🌐 หน้าประกาศทั่วไป (General Listings) -->
-                <section class="max-w-7xl mx-auto px-4 py-8">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b border-slate-800 pb-4">
-                <div>
-                <h2 class="text-xl md:text-2xl font-bold text-electricGold flex items-center gap-2">
-                     🏠 ประกาศอสังหาฯ และที่ดินทั้งหมด (General Feed)
-            </h2>
-                <p class="text-xs text-slate-400 mt-1">รวมทุกประกาศจากสมาชิกและทางบ้าน อัปเดตเรียลไทม์</p>
-            </div>
+                 
+<section class="w-full max-w-7xl mx-auto px-4 my-6">
+    <div class="bg-slate-900 border border-green-500/40 rounded-2xl p-4 md:p-6 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4">
         
-        <!-- ตัวกรองหมวดหมู่เบื้องต้น -->
-                <div class="flex flex-wrap gap-2">
-                <button onclick="filterListings('all')" class="bg-electricGold text-darkBase text-xs font-bold px-3 py-1.5 rounded-lg transition">ทั้งหมด</button>
-                <button onclick="filterListings('house')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-3 py-1.5 rounded-lg transition">บ้านเดี่ยว/ทาวน์โฮม</button>
-                <button onclick="filterListings('land')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-3 py-1.5 rounded-lg transition">ที่ดิน</button>
-                <button onclick="filterListings('condo')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-3 py-1.5 rounded-lg transition">คอนโด</button>
-            </div>
-         </div>
+        <div class="absolute top-3 right-3 bg-green-500/20 text-green-400 text-xs font-bold px-3 py-1 rounded-full border border-green-500/30">
+            SPONSOR BANNERS - 2,900 ฿ / เดือน
+        </div>
+        
+        
+        <div class="space-y-1 text-left w-full md:w-2/3">
+            <span class="inline-block bg-green-500 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded">พื้นที่โฆษณาแนะนำพิเศษ</span>
+            <h3 class="text-lg font-bold text-white">ต้องการโปรโมทโครงการหรือเอเจนต์ตรงนี้?</h3>
+            <p class="text-xs text-gray-300">แสดงผลเด่นชัด คั่นกลางระหว่างฟีดบ้านยอดนิยม การันตีการมองเห็นจากผู้ซื้อโดยตรง สนใจติดต่อจองพื้นที่โฆษณา</p>
+        </div>
 
-    <!-- โซนแสดงการ์ดรายการประกาศ (Grid) -->
-    <div id="generalListingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- ข้อมูลจะถูกเรนเดอร์เข้ามาตรงนี้ด้วย JavaScript อัตโนมัติ -->
+        
+        <div class="w-full md:w-auto text-right">
+            <a href="https://line.me/ti/p/mcVEpX7Xcx" target="_blank" class="inline-block bg-green-500 hover:bg-green-400 text-slate-950 font-bold text-sm px-6 py-3 rounded-xl transition-all duration-200 shadow-lg text-center">
+                💬 สนใจติดต่อจองพื้นที่
+            </a>
+        </div>
     </div>
 </section>
 
-            <!-- 💼 โฆษณาจุดที่ 2: Featured Feed Sponsor Banner (คั่นกลางฟีดเด่น) -->
-            <div class="bg-gradient-to-r from-slate-900 via-darkCard to-slate-900 border-2 border-electricGold/60 rounded-xl p-5 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4">
-                <span class="absolute top-0 right-0 bg-electricGold text-darkBase text-[10px] font-bold px-3 py-0.5 rounded-bl">SPONSOR FEATURED</span>
-                <div class="space-y-1 text-center md:text-left">
-                    <span class="text-xs text-electricGold font-bold uppercase tracking-wider">🌟 พื้นที่โฆษณาพรีเมียมกลางฟีด</span>
-                    <h4 class="text-base font-bold text-slate-100">โปรโมตโครงการอสังหาฯ สินเชื่อ หรือแบรนด์ของคุณตรงนี้</h4>
-                    <p class="text-xs text-slate-400">เข้าถึงกลุ่มเป้าหมายนักหาบ้านและนักลงทุนนับพันคนต่อวัน การันตีการมองเห็นสูง</p>
+
+            
+            <section class="max-w-7xl mx-auto px-4 py-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-electricGold flex items-center gap-2">
+                            🏠 ประกาศอสังหาฯ บ้านมือสอง และคอนโดปล่อยเช่าทั้งหมด
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-1">คัดสรรคุณภาพโดยทีมงานมืออาชีพ อัปเดตเรียลไทม์</p>
+                    </div>
+                    <a href="#sponsorSection" class="bg-electricGold hover:opacity-90 text-darkBase font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 transition-all shadow-lg shrink-0">
+                        🚀 สนใจติดต่อจองพื้นที่
+                    </a>
+                </div>                   
+        
+                
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button onclick="filterListings('all')" class="bg-electricGold text-darkBase text-xs font-bold px-3 py-1.5 rounded-lg transition">ทั้งหมด</button>
+                    <button onclick="filterListings('house')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-3 py-1.5 rounded-lg transition">บ้านเดี่ยว/ทาวน์โฮม</button>
+                    <button onclick="filterListings('condo')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-3 py-1.5 rounded-lg transition">คอนโดให้เช่า</button>
+                    <button onclick="filterListings('land')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-3 py-1.5 rounded-lg transition">ที่ดิน</button>
                 </div>
-                <a href="#sponsorSection" class="bg-electricGold text-darkBase font-bold px-5 py-2.5 rounded-lg text-xs hover:bg-amber-400 transition shadow-lg whitespace-nowrap">
-                    🚀 สนใจติดต่อจองพื้นที่
+
+                
+                <div id="generallistingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                </div>
+            </section>       
+               
+            <div class="bg-gradient-to-r from-slate-900 via-darkCard to-slate-900 border-2 border-electricGold/50 rounded-2xl p-5 mb-8 relative overflow-hidden shadow-2xl">
+                <span class="absolute top-0 right-0 bg-electricGold text-darkBase text-[10px] font-extrabold px-3 py-1 rounded-bl-xl uppercase tracking-wider">SPONSOR FEATURED</span>
+                
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="space-y-1 text-center md:text-left">
+                        <span class="text-xs text-electricGold font-bold uppercase tracking-wider">⭐ พื้นที่โฆษณาพรีเมียมกลางฟีด</span>
+                        <h4 class="text-base font-bold text-slate-100">โปรโมทโครงการอสังหาฯ สินเชื่อ หรือแบรนด์ของคุณตรงนี้</h4>
+                        <p class="text-xs text-slate-400">เข้าถึงกลุ่มเป้าหมายนักหาบ้านและนักลงทุนนับพันคนต่อวัน</p>
+                    </div>
+                    <a href="#sponsorSection" class="bg-electricGold hover:opacity-90 text-darkBase font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 transition-all shadow-lg shrink-0">
+                        🚀 สนใจติดต่อจองพื้นที่
+                    </a>
+                </div>
+
+                <div class="mt-4">
+                    <img id="featuredBannerImg">
+                </div>
+            </div>
+
+            
+            <div class="bg-darkCard border border-slate-800 rounded-xl p-6 shadow-xl mt-6 space-y-4">
+            <div class="text-center">
+            <div class="inline-block bg-green-500/10 text-green-400 px-3 py-1 rounded-full text-xs font-semibold mb-2">
+                  💬 ช่องทางติดต่อหลัก & ฝากขาย-ฝากเช่า
+           </div>
+                <h3 class="text-white font-bold text-base mb-1">สนใจฝากขายบ้าน / ปล่อยเช่าคอนโด ติดต่อทีมงานผ่าน LINE หรือโทรด่วน</h3>
+                <p class="text-xs text-slate-400">
+                    เราบริการจัดการข้อมูลและลงประกาศให้ท่านอย่างมืออาชีพ สะดวก รวดเร็ว ปลอดภัย
+              </p>
+           </div>
+
+                   
+               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-900/60 border border-slate-800 p-4 rounded-xl items-center">
+                   
+               <div class="flex flex-col items-center justify-center text-center p-3 border-b md:border-b-0 md:border-r border-slate-800">
+               <span class="text-xs text-slate-300 font-bold mb-2">📱 สแกน QR Code เพื่อเพิ่มเพื่อน</span>
+               <div class="bg-white p-2 rounded-lg shadow-md mb-2 flex items-center justify-center w-32 h-32 overflow-hidden">
+                   <img id="preview-qr" src="./images/S__41762825.webp" alt="LINE QR Code" class="w-full h-full object-contain">
+              </div>
+                   <span class="text-[10px] text-slate-400">สแกนเพื่อแอดไลน์คุยกับแอดมิน</span>
+              </div>
+
+        
+        <div class="flex flex-col items-center justify-center text-center p-3 space-y-3">
+            <span class="text-xs text-slate-300 font-bold">📞 โทรด่วนหาทีมงาน</span>
+            <div>
+                <a href="tel:0941122425" class="text-electricGold font-extrabold text-base hover:underline">
+                    094-112-2425
                 </a>
             </div>
-
-            <!-- 🖼️ โซนอัปโหลดรูปภาพหน้าปกเว็บไซต์ (Cover Image) -->
-            <div class="bg-darkCard border border-slate-800 rounded-xl p-6 shadow-xl">
-                <h3 class="text-lg font-bold text-electricGold mb-4">🖼️ อัปโหลดรูปภาพหน้าปกเว็บไซต์ (Cover Image)</h3>
-                <div class="flex flex-col gap-4">
-                    <label class="border-2 border-dashed border-electricGold/60 hover:border-electricGold rounded-xl py-16 px-6 text-center cursor-pointer transition bg-slate-900/50 group block">
-                        <span class="text-sm text-slate-300 group-hover:text-electricGold transition block font-medium">คลิกเพื่อเลือกรูปภาพหน้าปก หรือลากไฟล์มาวางที่นี่</span>
-                        <span class="text-xs text-slate-500 mt-2 block">(แนะนำขนาด 1200x400 px สำหรับทำแบนเนอร์หน้าแรก รองรับ JPG, PNG, WEBP)</span>
-                        <input type="file" id="coverImageInput" accept="image/png, image/jpeg, image/webp" class="hidden">
-                    </label>
-                    
-                    <!-- โซนแสดงรูปพรีวิว + ปุ่มยืนยัน -->
-                    <div id="coverPreviewContainer" class="mt-2 hidden">
-                        <div class="relative rounded-xl overflow-hidden border border-slate-700 bg-slate-900 p-3">
-                            <p class="text-xs text-electricGold font-semibold mb-2">📌 ตัวอย่างรูปภาพหน้าปกของคุณ:</p>
-                            <img id="coverPreviewImage" src="" alt="Cover Preview" class="w-full h-64 object-cover rounded-lg shadow-md">
-                            
-                            <!-- ปุ่มควบคุม: ยืนยันใช้ภาพ & ลบออก -->
-                            <div class="grid grid-cols-2 gap-3 mt-3">
-                                <button type="button" id="applyCoverBtn" class="bg-neonEmerald text-darkBase font-bold text-xs py-2.5 rounded-lg transition hover:bg-emerald-400 shadow-md">
-                                    💾 ยืนยันใช้ภาพนี้เป็นหน้าปกเว็บ
-                                </button>
-                                <button type="button" id="removeCoverBtn" class="bg-red-500/20 hover:bg-red-500/30 text-red-400 text-xs font-semibold py-2.5 rounded-lg transition border border-red-500/30">
-                                    🗑️ ลบออก / เลือกใหม่
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 🔐 โซนยืนยันตัวตนสมาชิก (Member Verification) -->
-            <div class="bg-darkCard border border-slate-800 rounded-xl p-6 shadow-xl relative overflow-hidden">
-                <div class="absolute top-0 right-0 bg-neonEmerald text-darkBase text-xs font-bold px-4 py-1 rounded-bl-xl shadow">
-                    🛡️ SECURE VERIFICATION
-                </div>
-                
-                <h3 class="text-xl font-bold text-neonEmerald mb-4 flex items-center gap-2">
-                    👤 ยืนยันตัวตนสมาชิก / นายหน้ามืออาชีพ
-                </h3>
-                <p class="text-sm text-slate-400 mb-4">ยืนยันตัวตนเพื่อรับป้าย Verified รับความน่าเชื่อถือสูงสุด และปลดล็อกสิทธิพิเศษในการโพสต์บ้าน</p>
-
-                <form id="verifyForm" class="space-y-4">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">ชื่อ-นามสกุล (ตามบัตรประชาชน)</label>
-                            <input type="text" id="verifyName" placeholder="ระบุชื่อจริง นามสกุลจริง" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-neonEmerald text-slate-100" required>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">เบอร์โทรศัพท์มือถือติดต่อ</label>
-                            <input type="tel" id="verifyPhone" placeholder="0812345678" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-neonEmerald text-slate-100" required>
-                        </div>
-                    </div>           
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">📂 อัปโหลดภาพถ่ายบัตรประชาชน (ปิด 4 ตัวท้ายเพื่อความปลอดภัย)</label>
-                        <label class="border-2 border-dashed border-slate-700 hover:border-neonEmerald rounded-xl p-4 text-center cursor-pointer transition bg-slate-900/50 block group">
-                            <span class="text-sm text-slate-400 group-hover:text-neonEmerald transition block" id="verifyIdCardLabelText">📁 คลิกอัปโหลดรูปบัตรประชาชน</span>
-                            <input type="file" id="verifyIdCard" accept="image/png, image/jpeg, image/webp" class="hidden">
-                        </label>
-                        
-                        <!-- กล่องแสดงตัวอย่างรูปบัตรประชาชนที่เลือก -->
-                        <div id="verifyIdCardPreviewContainer" class="hidden mt-3 relative rounded-lg overflow-hidden border border-neonEmerald/50 h-32 bg-slate-900 shadow-md max-w-xs">
-                            <img id="verifyIdCardPreviewImage" src="" class="w-full h-full object-cover">
-                            <button type="button" id="removeVerifyIdCardBtn" class="absolute top-1 right-1 bg-red-600 hover:bg-red-700 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shadow-lg transition transform hover:scale-110" title="ลบรูปนี้">
-                                ✕
-                            </button>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="w-full bg-neonEmerald text-darkBase font-bold py-3 rounded-lg hover:bg-emerald-400 transition shadow-lg shadow-emerald-900/40 text-base">
-                        🔒 ส่งข้อมูลตรวจสอบเพื่อรับสถานะ Verified
-                    </button>
-                </form>
-            </div>
-
-            <!-- 📸 โซนอัปโหลดรูปภาพประกาศบ้านทั่วไป -->
-            <div class="bg-darkCard border border-slate-800 rounded-xl p-4 shadow-xl">
-                <h3 class="text-lg font-bold text-electricGold mb-3">📸 อัปโหลดรูปภาพบ้าน (สูงสุด 5 รูป)</h3>
-                <div class="flex flex-col gap-4">
-                    <label class="border-2 border-dashed border-slate-700 hover:border-neonEmerald rounded-xl p-6 text-center cursor-pointer transition bg-slate-900/50 group">
-                        <span class="text-sm text-slate-400 group-hover:text-neonEmerald transition block">คลิกเพื่อเลือกรูปภาพ หรือลากไฟล์มาวางที่นี่</span>
-                        <span class="text-xs text-slate-500 mt-1 block">(รองรับไฟล์ JPG, PNG, WEBP ขนาดไม่เกิน 5MB)</span>
-                        <input type="file" id="propertyImages" accept="image/png, image/jpeg, image/webp" multiple class="hidden">
-                    </label>
-                    <div id="imagePreviewContainer" class="grid grid-cols-2 md:grid-cols-5 gap-3"></div>
-                </div>
-            </div>
-            <!-- ปุ่มยืนยัน/เคลียร์รูปภาพบ้านทั่วไป -->
-                <div id="propertyActionButtons" class="flex gap-2 mt-3 hidden">
-                    <button type="button" id="savePropertyImagesBtn" class="flex-1 bg-neonEmerald hover:bg-emerald-400 text-darkBase font-bold py-2 px-4 rounded-lg text-xs transition shadow-lg">
-                       💾 ยืนยันชุดรูปภาพนี้ (${propertyFilesArray.length} รูป)
-                    </button>
-                    <button type="button" id="clearAllPropertyBtn" class="bg-red-500/20 hover:bg-red-500/30 text-red-400 font-semibold py-2 px-3 rounded-lg text-xs transition">
-                    ล้างทั้งหมด
-                   </button>
-                </div>
-                
-            <!-- ฟอร์มโพสต์ประกาศอสังหาฯ (รองรับการอัปโหลดรูปจริงจากเครื่อง) -->
-            <div class="bg-darkCard border border-slate-800 rounded-xl p-6 shadow-xl my-6">
-              <h3 class="text-electricGold font-bold text-base mb-4">🏠 โพสต์ประกาศอสังหาริมทรัพย์ใหม่</h3>
-    
-              <form id="postPropertyForm" onsubmit="handlePostProperty(event)" class="space-y-4">
-            <div>
-            <label class="block text-xs text-slate-300 mb-1">ชื่อโครงการ / หัวข้อประกาศ:</label>
-            <input type="text" id="propTitle" required placeholder="เช่น บ้านเดี่ยวทำเลทอง สไตล์โมเดิร์น" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-electricGold">
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-                <label class="block text-xs text-slate-300 mb-1">ทำเล / สถานที่:</label>
-                <input type="text" id="propLocation" required placeholder="เช่น บางนา-ตราด กม.5" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-electricGold">
-            </div>
-            
-            <div>
-                <label class="block text-xs text-slate-300 mb-1">เลือกช่วงราคา:</label>
-                <select id="propPriceRange" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-electricGold">
-                    <option value="under2m">💰 ไม่เกิน 2 ล้านบาท</option>
-                    <option value="under3m">💰 ไม่เกิน 3 ล้านบาท</option>
-                    <option value="over3m">💰 3 ล้านบาทขึ้นไป</option>
-                </select>
+            <p class="text-[11px] text-slate-400">
+                คลิกปุ่มด้านล่างเพื่อส่งข้อมูลบ้านหรือคอนโดมาให้ทีมงานดูแลได้เลยครับ
+            </p>
+            <div class="pt-1 w-full">
+                <a id="dynamic-line-btn" href="https://line.me/ti/p/mcVEpX7Xcx" target="_blank" class="block w-full bg-green-600 hover:bg-green-700 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition shadow-md text-center">
+                    ✨ ติดต่อผ่าน LINE Official (ฝากขาย/ฝากเช่า)
+                </a>
             </div>
         </div>
-
-        <div>
-            <label class="block text-xs text-slate-300 mb-1">อัปโหลดรูปภาพจากเครื่อง (JPG, PNG):</label>
-            <input type="file" id="propImageFile" accept="image/*" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-slate-300 focus:outline-none focus:border-electricGold file:mr-4 file:py-1 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-electricGold file:text-darkBase hover:file:opacity-80">
-        </div>
-
-        <button type="submit" class="w-full bg-electricGold text-darkBase font-bold py-3 rounded-xl text-xs hover:opacity-90 transition shadow-lg">
-            🚀 ยืนยันการโพสต์ประกาศลงเว็บไซต์
-        </button>
-    </form>
+    </div>
 </div>
-        
-           <!-- ⭐ โซนฟอร์มลงประกาศสำหรับสมาชิก VIP -->
-            <div class="bg-darkCard border-2 border-electricGold rounded-xl p-6 shadow-2xl relative overflow-hidden">
-                <div class="absolute top-0 right-0 bg-electricGold text-darkBase text-xs font-bold px-4 py-1 rounded-bl-xl shadow">
-                    ⭐ VIP MEMBER EXCLUSIVE
-                </div>
 
-                <h3 class="text-xl font-bold text-electricGold mb-4 flex items-center gap-2">
-                    🏠 ฟอร์มลงประกาศบ้านระดับ VIP (อัปเกรดพิเศษ)
-                </h3>
-
-                <form id="vipForm" class="space-y-4">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">ราคาขาย (บาท)</label>
-                            <input type="number" placeholder="เช่น 5900000" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-electricGold text-slate-100">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">ประเภทอสังหาริมทรัพย์</label>
-                            <select class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-electricGold text-slate-100">
-                                <option value="single-house">บ้านเดี่ยว</option>
-                                <option value="townhome">ทาวน์โฮม / ทาวน์เฮาส์</option>
-                                <option value="condo">คอนโดมิเนียม</option>
-                                <option value="luxury">คฤหาสน์ / ลักชูรี</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="vip-post-container" style="background: #121824; padding: 25px; border-radius: 12px; color: #fff; margin-top: 20px; border: 1px solid #ffc107;">
-                        <h3 style="color: #ffc107; margin-bottom: 20px; font-size: 1.2rem;">⭐ ฟอร์มลงประกาศบ้านระดับ VIP (อัปเกรดพิเศษ)</h3>
-                        
-                        <!-- เอา id มาไว้ตรงนี้ เพื่อครอบทุกช่องกรอกข้อมูลและปุ่มส่ง -->
-                        <form id="vipPostForm">
-                            <!-- หัวข้อประกาศ -->
-                            <div class="form-group" style="margin-bottom: 15px;">
-                                <label style="display: block; margin-bottom: 5px; font-weight: 500;">หัวข้อประกาศ / โครงการ:</label>
-                                <input type="text" id="vipPostTitle" placeholder="เช่น บ้านเดี่ยวทำเลทอง..." style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #444; background: #1e293b; color: #fff; font-size: 1rem;" required>
-                            </div>
-                    
-                            <!-- รายละเอียด -->
-                            <div class="form-group" style="margin-bottom: 15px;">
-                                <label style="display: block; margin-bottom: 5px; font-weight: 500;">รายละเอียด:</label>
-                                <textarea id="vipPostDesc" rows="4" placeholder="พื้นที่ 150 ตารางวา พิกัด รามอินทรา..." style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #444; background: #1e293b; color: #fff; font-size: 1rem;" required></textarea>
-                            </div>
-                    
-                            <!-- รหัส VIP -->
-                            <div class="form-group" style="margin-bottom: 20px;">
-                                <label style="display: block; margin-bottom: 5px; color: #ffc107; font-weight: 500;">รหัสผ่าน VIP (รับได้จากทีมงาน):</label>
-                                <input type="text" id="vipPasscode" placeholder="กรอกรหัสยืนยัน VIP เช่น zee-vip-2016" style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #ffc107; background: #1e293b; color: #fff; font-size: 1rem;" required>
-                            </div>
-                    
-                            <!-- ส่วนอัปโหลดรูปภาพ VIP -->
-                            <div class="form-group" style="margin-bottom: 20px; border: 2px dashed #ffc107; padding: 20px; text-align: center; border-radius: 8px; background: #1e293b;">
-                                <p style="margin-bottom: 8px; font-size: 0.95rem;">📸 อัปโหลดรูปภาพเพิ่มเติมสำหรับ VIP (สูงสุด 15 รูป)</p>
-                                <input type="file" id="vipImages" multiple accept="image/*" style="color: #ccc; font-size: 0.9rem;" onclick="event.stopPropagation();">
-                                <p style="font-size: 0.8rem; color: #888; margin-top: 8px;">(ระบบ VIP อนุญาตให้อัปโหลดสูงสุด 15 รูป)</p>
-                            </div>
-                    
-                            <!-- ปุ่มกดส่ง -->
-                            <button type="submit" style="width: 100%; padding: 14px; background: #ffc107; color: #000; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; font-size: 1.05rem;">
-                                🚀 เผยแพร่ประกาศ VIP ทันที (ขึ้นฟีดหน้าแรก)
-                            </button>
-                        </form>
-                    </div>
-                    
-
-                    <!-- ปุ่มยืนยัน/เคลียร์รูปภาพบ้าน VIP -->
-                   <div id="vipActionButtons" class="flex gap-2 mt-3 hidden">
-                        <button type="button" id="saveVipImagesBtn" class="flex-1 bg-electricGold hover:bg-amber-400 text-darkBase font-bold py-2 px-4 rounded-lg text-xs transition shadow-lg">
-                          💾 ยืนยันชุดรูปภาพ VIP นี้ (${vipFilesArray.length} รูป)
-                        </button>
-                        <button type="button" id="clearAllVipBtn" class="bg-red-500/20 hover:bg-red-500/30 text-red-400 font-semibold py-2 px-3 rounded-lg text-xs transition">
-                         ล้างทั้งหมด
-                    </button>
-            </div>
-            
-                                <!-- ⭐ โซนแพ็กเกจ VIP และสิทธิประโยชน์พิเศษ (VIP Pricing & Benefits) -->
-            <div id="vipPricingSection" class="bg-darkCard border-2 border-electricGold rounded-xl p-6 shadow-2xl relative overflow-hidden space-y-6">
-                <div class="absolute top-0 right-0 bg-electricGold text-darkBase text-xs font-bold px-4 py-1 rounded-bl-xl shadow">
-                    👑 ZEE HOME VIP MEMBERSHIP
-                </div>
-
-                <div class="text-center space-y-2">
-                    <span class="text-xs text-electricGold font-bold uppercase tracking-widest">อัปเกรดความเป็นมืออาชีพ</span>
-                    <h3 class="text-2xl font-bold text-slate-100">แพ็กเกจสมาชิก VIP & นายหน้ามืออาชีพ</h3>
-                    <p class="text-xs text-slate-400 max-w-xl mx-auto">ยกระดับการขายบ้านและอสังหาฯ ของคุณให้โดดเด่น เข้าถึงกลุ่มเป้าหมายได้เร็วกว่า พร้อมสิทธิประโยชน์จัดเต็มตลอดอายุสมาชิก</p>
-                </div>
-
-                <!-- 💰 กล่องเลือกแพ็กเกจ (รายเดือน / รายปี) -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
-                    
-                    <!-- แพ็กเกจรายเดือน -->
-                    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 text-center flex flex-col justify-between relative shadow-xl hover:border-electricGold transition">
-                        <div>
-                            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full font-semibold">Standard VIP</span>
-                            <h4 class="text-xl font-bold text-slate-100 mt-4">รายเดือน (Monthly)</h4>
-                            <div class="my-4">
-                                <span class="text-4xl font-extrabold text-electricGold">399</span>
-                                <span class="text-xs text-slate-400 ml-1">บาท / เดือน</span>
-                            </div>
-                            <p class="text-xs text-slate-400 mb-6">เหมาะสำหรับเจ้าของบ้านหรือนายหน้าต้องการทดลองระบบ VIP ระยะสั้น</p>
-                        </div>
-                        <a href="https://line.me/ti/p/mcVEpX7Xcx" target="_blank" class="w-full py-3 px-6 rounded-xl font-bold bg-slate-800 text-electricGold hover:bg-slate-700 transition duration-200 text-center block shadow-lg">
-                            ✨ สมัครแพ็กเกจรายเดือน (ติดต่อแอดมิน)
-                        </a>
-                                              
-                    </div>
-
-                    <!-- แพ็กเกจรายปี (คุ้มสุด ประหยัด 2 เดือน) -->
-                    <div class="bg-gradient-to-b from-slate-900 via-darkCard to-slate-900 border-2 border-electricGold rounded-2xl p-6 text-center flex flex-col justify-between relative shadow-2xl transform md:-translate-y-1">
-                        <span class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-electricGold text-darkBase text-[10px] font-extrabold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider">
-                            🔥 คุ้มที่สุด! ประหยัดไป 2 เดือน
-                        </span>
-                        <div>
-                            <span class="text-xs bg-electricGold/20 text-electricGold px-3 py-1 rounded-full font-semibold">Ultimate VIP</span>
-                            <h4 class="text-xl font-bold text-slate-100 mt-4">รายปี (Yearly)</h4>
-                            <div class="my-4">
-                                <span class="text-4xl font-extrabold text-electricGold">3,990</span>
-                                <span class="text-xs text-slate-400 ml-1">บาท / ปี</span>
-                                <span class="block text-[11px] text-neonEmerald mt-1 font-semibold">เฉลี่ยเพียงเดือนละ ~332 บาทเท่านั้น!</span>
-                            </div>
-                            <p class="text-xs text-slate-400 mb-6">เหมาะสำหรับนายหน้าและเอเจนต์มืออาชีพที่ต้องการความคุ้มค่าสูงสุดตลอดทั้งปี</p>
-                        </div>
-                        <a href="https://line.me/ti/p/mcVEpX7Xcx" target="_blank" class="w-full py-3 px-6 rounded-xl font-bold bg-electricGold text-darkCard hover:opacity-90 transition duration-200 text-center block shadow-lg">
-                            🚀 สมัครแพ็กเกจรายปี (คุ้มกว่า / ติดต่อแอดมิน)
-                        </a>
-                        
-                        
-                    </div>
-
-                </div>
-
-                <!-- 🌟 รายละเอียดสิทธิประโยชน์แบบจัดเต็ม -->
-                <div class="border-t border-slate-800 pt-6 space-y-6">
-                    <h4 class="text-base font-bold text-electricGold flex items-center gap-2">
-                        📋 สิทธิประโยชน์ระดับพรีเมียมที่คุณจะได้รับ:
-                    </h4>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-300">
-                        
-                        <!-- ข้อ 1 -->
-                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-1">
-                            <span class="font-bold text-slate-100 flex items-center gap-2">🎯 สิทธิประโยชน์ด้านการลงประกาศ</span>
-                            <p class="text-xs text-slate-400 leading-relaxed">
-                                • <strong>เพิ่มโควตาและไม่จำกัดเวลา:</strong> ลงประกาศได้มากกว่าสมาชิกทั่วไป โพสต์ขายได้ทันทีตลอด 24 ชั่วโมง โดยไม่ต้องรอคิวหรือเว้นช่วงเวลา<br>
-                                • <strong>ดันประกาศอัตโนมัติ (Auto-boost):</strong> ระบบช่วยดันประกาศให้อยู่หน้าแรกสุดเป็นประจำ เพื่อให้คนเห็นบ้านเร็วขึ้น<br>
-                                • <strong>ไม่มีโฆษณาคั่น:</strong> หน้าประกาศสะอาดตา ไม่มีโฆษณารบกวน ดูเป็นมืออาชีพ
-                            </p>
-                        </div>
-
-                        <!-- ข้อ 2 -->
-                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-1">
-                            <span class="font-bold text-slate-100 flex items-center gap-2">👁️ สิทธิประโยชน์ด้านการมองเห็นและการตลาด</span>
-                            <p class="text-xs text-slate-400 leading-relaxed">
-                                • <strong>ป้ายกำกับพิเศษ (VIP Badge):</strong> มีสัญลักษณ์แสดงความน่าเชื่อถือบนประกาศ ช่วยให้ผู้ซื้อสนใจและมั่นใจมากขึ้น<br>
-                                • <strong>แสดงบ้านใกล้เคียงกลุ่มเดียวกัน:</strong> ระบบแนะนำทรัพย์สินอื่นในเครือของผู้ขายเองโดยไม่มีคู่แข่งมาแทรกในหน้าประกาศ<br>
-                                • <strong>สิทธิ์เข้าร่วมงาน VVIP:</strong> ได้รับข้อมูลหรือสิทธิ์จอง/ชมโครงการใหม่ก่อนบุคคลทั่วไป
-                            </p>
-                        </div>
-
-                        <!-- ข้อ 3 -->
-                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-1 md:col-span-2">
-                            <span class="font-bold text-slate-100 flex items-center gap-2">🛡️ สิทธิประโยชน์ด้านบริการและการช่วยเหลือ</span>
-                            <p class="text-xs text-slate-400 leading-relaxed">
-                                • <strong>ทีมงานดูแลส่วนตัว (Dedicated Support):</strong> มีเจ้าหน้าที่คอยช่วยเหลือเรื่องการแก้ไขข้อมูล ตรวจสอบความถูกต้อง หรือให้คำแนะนำการตลาด<br>
-                                • <strong>รายงานสถิติเชิงลึก:</strong> ดูข้อมูลการเข้าชม จำนวนคนติดต่อ และพฤติกรรมผู้ซื้อแบบรายละเอียดยิ่งขึ้นเพื่อปรับราคาหรือข้อความประกาศ
-                            </p>
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- 👑 ADMIN DASHBOARD -->
-            <div class="bg-darkCard border-2 border-neonEmerald rounded-xl p-6 shadow-2xl relative overflow-hidden">
-                <div class="absolute top-0 right-0 bg-neonEmerald text-darkBase text-xs font-bold px-4 py-1 rounded-bl-xl shadow">
-                    👑 ADMIN DASHBOARD
-                </div>
-            
-                <h3 class="text-xl font-bold text-neonEmerald mb-4 flex items-center gap-2">
-                    📋 ระบบตรวจสอบและอนุมัติเอกสารสมาชิก (Verified Queue)
-                </h3>
-                <p class="text-sm text-slate-400 mb-4">แอดมินใช้ตรวจสอบรูปบัตรประชาชนที่สมาชิกอัปโหลดเข้ามา และกดอนุมัติสิทธิ์การใช้งาน</p>
-            
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm text-slate-300 border-collapse">
-                        <thead>
-                            <tr class="border-b border-slate-700 text-slate-400">
-                                <th class="py-3 px-4">ชื่อสมาชิก</th>
-                                <th class="py-3 px-4">เบอร์โทรศัพท์</th>
-                                <th class="py-3 px-4">สถานะเอกสาร</th>
-                                <th class="py-3 px-4 text-center">จัดการคำขอ</th>
-                            </tr>
-                        </thead>
-                        <tbody id="adminApprovalList">
-                            <tr class="border-b border-slate-800 hover:bg-slate-900/50 transition">
-                                <td class="py-3 px-4 font-medium text-slate-100">- (รอข้อมูลส่งเข้ามา) -</td>
-                                <td class="py-3 px-4">-</td>
-                                <td class="py-3 px-4"><span class="bg-slate-800 text-slate-400 px-2.5 py-1 rounded-full text-xs font-semibold">ยังไม่มีข้อมูล</span></td>
-                                <td class="py-3 px-4 text-center text-xs text-slate-500">-</td>
-                            </tr>
-                        </tbody>
-                    </table>
                 </div>
             </div>
 
-            <!-- 📈 โซนจัดการสปอนเซอร์และแบนเนอร์โฆษณา (Sponsor Section) -->
-            <div id="sponsorSection" class="bg-darkCard border border-slate-800 rounded-xl p-6 shadow-xl relative overflow-hidden">
+            
+            <div id="sponsorSection" class="bg-darkCard border border-slate-800 rounded-xl p-6 shadow-xl relative overflow-hidden mt-6">
                 <div class="absolute top-0 right-0 bg-electricGold text-darkBase text-xs font-bold px-4 py-1 rounded-bl-xl shadow">
                     💼 SPONSOR PARTNER
                 </div>
@@ -554,315 +335,331 @@
                 <h3 class="text-xl font-bold text-electricGold mb-4 flex items-center gap-2">
                     📈 ระบบจองพื้นที่โฆษณาและแบนเนอร์ (Sponsor Slot)
                 </h3>
-                <p class="text-sm text-slate-400 mb-4">โปรโมตโครงการบ้าน วัสดุก่อสร้าง หรือบริการสินเชื่อของคุณให้พุ่งชนกลุ่มเป้าหมายนักหาบ้านโดยตรง</p>
+                <p class="text-sm text-slate-400 mb-4">โปรโมตโครงการบ้าน วัสดุก่อสร้าง หรือบริการสินเชื่อของคุณ</p>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                   
-                         <!-- กล่อง Top Banner (Sidebar) -->
-                   <div id="slotDisplayTop" class="bg-slate-900 border border-slate-700 rounded-lg p-4 text-center">
+                    <div id="slotDisplayTop" class="bg-slate-900 border border-slate-700 rounded-lg p-4 text-center">
                         <span class="text-xs text-electricGold font-bold">Top Banner (Sidebar)</span>
-                        <p class="text-lg font-bold text-slate-100 mt-2">3,500 บาท / เดือน</p>
-                        <span class="text-xs text-slate-500 block mt-1">แสดงผลหน้าแรกตลอด 24 ชม.</span>
+                        <p class="text-lg font-bold text-slate-100 mt-2">1,500 บาท / เดือน</p>
                     </div>
-                   
-                        <!-- กล่อง Featured Feed Banner -->
                     <div id="slotDisplayFeed" class="bg-slate-900 border border-slate-700 rounded-lg p-4 text-center">
                         <span class="text-xs text-electricGold font-bold">Featured Feed Banner</span>
-                        <p class="text-lg font-bold text-slate-100 mt-2">6,900 บาท / เดือน</p>
-                        <span class="text-xs text-slate-500 block mt-1">แทรกกลางฟีดบ้านยอดฮิต</span>
+                        <p class="text-lg font-bold text-slate-100 mt-2">2,900 บาท / เดือน</p>
                     </div>
-                    
-                        <!-- กล่อง VIP Sponsor Package -->
                     <div id="slotDisplayVip" class="bg-slate-900 border border-slate-700 rounded-lg p-4 text-center">
                         <span class="text-xs text-electricGold font-bold">VIP Sponsor Package</span>
-                        <p class="text-lg font-bold text-slate-100 mt-2">12,900 บาท / เดือน</p>
-                        <span class="text-xs text-slate-500 block mt-1">เหมาโซนพรีเมียมทุกหน้า</span>
+                        <p class="text-lg font-bold text-slate-100 mt-2">4,900 บาท / เดือน</p>
                     </div>
                 </div>
 
-                <form id="sponsorForm" class="space-y-3"onsubmit="submitSponsorForm(event)">
+                <form id="sponsorForm" class="space-y-3" onsubmit="submitSponsorForm(event)">
                     <select id="sponsorPackageType" class="bg-slate-900 border border-slate-700 text-slate-100 p-2 rounded-lg w-full mb-3">
-                        <option value="top">Top Banner (Sidebar) - 3,500 บาท</option>
-                        <option value="feed">Featured Feed Banner - 6,900 บาท</option>
-                        <option value="vip">VIP Sponsor Package - 12,900 บาท</option>
+                        <option value="top">Top Banner (Sidebar) - 1,500 บาท</option>
+                        <option value="feed">Featured Feed Banner - 2,900 บาท</option>
+                        <option value="vip">VIP Sponsor Package - 4,900 บาท</option>
                     </select>
                     
                     <input type="text" id="sponsorBrandInput" placeholder="ชื่อแบรนด์ / บริษัท / โครงการของคุณ" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-electricGold text-slate-100" required>
                     
-                    <!-- เพิ่มช่องอัปโหลดรูปภาพแบนเนอร์โฆษณา -->
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">🖼️ อัปโหลดรูปภาพแบนเนอร์ (ขนาดแนะนำสำหรับโฆษณา)</label>
-                        <label class="border-2 border-dashed border-slate-700 hover:border-electricGold rounded-xl p-3 text-center cursor-pointer transition bg-slate-900/50 block group">
-                            <span class="text-xs text-slate-400 group-hover:text-electricGold transition block" id="sponsorBannerLabelText">📁 คลิกเลือกรูปภาพแบนเนอร์โฆษณา (PNG, JPG, WEBP)</span>
-                            <input type="file" id="sponsorBannerFile" accept="image/png, image/jpeg, image/webp" class="hidden">
-                        </label>
-                        
-                        <!-- กล่องพรีวิวรูปแบนเนอร์โฆษณา -->
-                        <div id="sponsorBannerPreviewContainer" class="hidden mt-3 relative rounded-lg overflow-hidden border border-electricGold/50 h-36 bg-slate-900 shadow-md">
-                            <img id="sponsorBannerPreviewImage" src="" class="w-full h-full object-cover">
-                            <button type="button" id="removeSponsorBannerBtn" class="absolute top-1 right-1 bg-red-600 hover:bg-red-700 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shadow-lg transition transform hover:scale-110" title="ลบรูปนี้">
-                                ✕
-                            </button>
-                        </div>
-                    </div>
-
                     <button type="submit" class="w-full bg-slate-800 hover:bg-slate-700 text-electricGold border border-electricGold/50 font-bold py-2.5 rounded-lg transition text-sm">
                         📩 สนใจติดต่อจองพื้นที่โฆษณา / ลงสปอนเซอร์
                     </button>
                 </form>
-
-            </div>
-                           <!-- ปุ่มสำหรับลูกค้ากดขอรหัส / สมัครสมาชิก VIP -->
-                    <div class="text-center my-6">
-                   <button onclick="requestVipCode()" class="bg-electricGold text-darkBase font-bold px-6 py-3 rounded-xl text-sm shadow-lg hover:opacity-90 transition">
-                      🎟️ สนใจขอรับรหัส VIP / สมัครสมาชิก
-                </button>
-            </div>
-
-                    <!-- 🎟️ ตารางแอดมิน: ระบบออกและจัดการรหัส VIP -->
-            <div class="bg-darkCard border border-slate-800 rounded-xl p-6 shadow-xl mt-6">
-                <div class="flex justify-between items-center mb-4">
-                <h3 class="text-electricGold font-bold text-sm">🎟️ ระบบออกรหัสสิทธิ์ VIP (VIP Ticket System)</h3>
-                <button onclick="generateVipCode()" class="bg-electricGold hover:bg-yellow-500 text-slate-950 font-bold text-xs py-2 px-4 rounded-lg transition shadow-md">
-                       + ออกรหัส VIP ใหม่ให้ลูกค้า
-            </button>
-            </div>
-                <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs text-slate-300">
-                <thead class="bg-slate-900 text-electricGold uppercase">
-                <tr>
-                    <th class="py-3 px-4">รหัส VIP (Code)</th>
-                    <th class="py-3 px-4">ชื่อผู้ซื้อ / เบอร์โทร</th>
-                    <th class="py-3 px-4">สถานะรหัส</th>
-                    <th class="py-3 px-4 text-center">จัดการ</th>
-                </tr>
-            </thead>
-            <tbody id="adminVipQueueList">
-                <!-- ข้อมูลจะถูกเรนเดอร์อัตโนมัติด้วย JavaScript -->
-            </tbody>
-        </table>
-    </div>
-</div>
-                       <!-- 📥 ตารางแอดมิน: รายการข้อความติดต่อ / ขอรหัส VIP จากลูกค้า -->
-                <div class="bg-darkCard border border-slate-800 rounded-xl p-6 shadow-xl mt-6">
-                     <h3 class="text-electricGold font-bold text-sm mb-3">📥 รายการข้อความติดต่อ / ขอรหัส VIP จากลูกค้า</h3>
-                     <div class="overflow-x-auto">
-                         <table class="w-full text-left text-xs text-slate-300">
-                         <thead class="bg-slate-900 text-electricGold uppercase">
-                 <tr>
-                    <th class="py-3 px-4">อีเมล / เบอร์โทรผู้ติดต่อ</th>
-                    <th class="py-3 px-4">ข้อความ / ความต้องการ</th>
-                    <th class="py-3 px-4">วันที่ส่ง</th>
-                    <th class="py-3 px-4 text-center">จัดการ</th>
-                </tr>
-            </thead>
-            <tbody id="adminContactQueueList">
-                <!-- ข้อมูลจะถูกเรนเดอร์อัตโนมัติด้วย JavaScript -->
-            </tbody>
-        </table>
-    </div>
-</div>
-                 <!-- 📱 ช่องทางด่วน / ติดต่อทีมงานผู้ดูแล (แยกส่วน QR Code และปุ่มคลิกชัดเจน) -->
-<div class="bg-darkCard border border-slate-800 rounded-xl p-6 shadow-xl mt-6">
-    <div class="text-center mb-4">
-        <div class="inline-block bg-green-500/10 text-green-400 px-3 py-1 rounded-full text-xs font-bold mb-2">
-            💬 ช่องทางด่วน / แจ้งปัญหาเว็บ Error
-        </div>
-        <h3 class="text-white font-bold text-base mb-1">ติดต่อทีมงานผู้ดูแลโดยตรงผ่าน LINE</h3>
-        <p class="text-xs text-slate-400">
-            ไม่สะดวกกรอกฟอร์มหรือเว็บมีปัญหา? เลือกช่องทางที่สะดวกด้านล่างนี้ได้เลยครับ บริการกันเองรวดเร็วทันใจ
-        </p>
-    </div>
-    
-    <!-- แบ่งเป็น 2 ช่องทางเลือก (ซ้าย: สแกน QR Code สำหรับคนเล่นคอม / ขวา: คลิกปุ่มสำหรับคนเล่นมือถือ) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-900/60 border border-slate-800 p-4 rounded-lg items-center">
-        
-       <!-- ช่องอัปโหลดรูป QR Code กำหนดขนาดเองแบบจบๆ -->
-<div class="flex flex-col items-center justify-center text-center p-3 border-b md:border-b-0 md:border-r border-slate-800">
-    <span class="text-xs text-slate-300 font-bold mb-2">📸 อัปโหลด / เปลี่ยนรูป QR Code</span>
-    
-    <!-- กรอบแสดงรูปภาพ (ปรับขนาดกว้างยาวได้ตามใจชอบ เช่น w-32 h-32) -->
-    <div class="bg-white p-2 rounded-lg shadow-md mb-2 flex items-center justify-center w-32 h-32 overflow-hidden">
-        <img id="preview-qr" src="" alt="LINE QR Code" class="w-full h-full object-contain">
-    </div>
-    
-    <!-- ปุ่มเลือกไฟล์รูปจากเครื่อง -->
-    <input type="file" id="upload-qr-input" accept="image/*" class="text-[10px] text-slate-400 file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[10px] file:font-semibold file:bg-slate-800 file:text-slate-200 hover:file:bg-slate-700 cursor-pointer mb-1">
-    <span class="text-[10px] text-slate-500">เลือกรูปจากเครื่องเพื่อแสดงผลทันที</span>
-</div>
-
-        <!-- ช่องที่ 2: สำหรับคลิกปุ่มแอดทันที (เหมาะกับคนเล่นผ่านมือถือ) -->
-        <div class="flex flex-col items-center justify-center text-center p-3 space-y-3">
-            <span class="text-xs text-slate-300 font-bold">📲 คลิกปุ่มเพื่อแอดทันที (เหมาะกับผู้ืถือมือถือ)</span>
-            <p class="text-xs text-slate-400">
-                คลิกปุ่มด้านล่างนี้เพื่อเปิดแอป LINE และเพิ่มเพื่อนกับทีมงานผู้ดูแลได้ทันทีโดยไม่ต้องสแกน
-            </p>
-            <div class="pt-2">
-                <a id="dynamic-line-btn" href="https://line.me/ti/p/mcVEpX7Xcx" target="_blank" class="inline-block bg-green-600 hover:bg-green-500 text-white font-bold px-5 py-2.5 rounded-lg text-xs transition shadow-lg transform hover:scale-105">
-                    ✨ คลิกเพิ่มเพื่อนผ่าน LINE (มือถือ/PC)
-                </a>
-            </div>
-            
-                สถานะ: พร้อมช่วยเหลือเต็มที่ครับ
-            </div>
-        </div>
-
-    </div>
-</div>
-
-                         <!-- 🛠️ ช่องทางลับ/ห้องควบคุมฉุกเฉินสำหรับเพื่อนผู้ช่วยแก้ปัญหา -->
-                <div class="bg-darkCard border border-electricGold/50 rounded-xl p-6 shadow-xl mt-6">
-                <div class="flex justify-between items-center mb-3">
-                <h3 class="text-electricGold font-bold text-sm flex items-center gap-2">
-                       🛠️ Developer Emergency Control Room (ห้องควบคุมฉุกเฉินของเพื่อน)
-                </h3>
-                <span class="text-[10px] bg-electricGold/20 text-electricGold px-2 py-0.5 rounded font-mono">Secure Access</span>
-             </div>
-               <p class="text-xs text-slate-400 mb-4">
-                    โซนพิเศษสำหรับเข้ามาตรวจสอบสถานะฐานข้อมูล LocalStorage, เคลียร์แคชฉุกเฉิน, หรือรันฟังก์ชันกู้ระบบด่วน
-            </p>
-                <div class="flex flex-wrap gap-3">
-                <button onclick="devExportData()" class="bg-slate-800 hover:bg-slate-700 text-electricGold border border-electricGold/30 px-3 py-2 rounded text-xs font-bold transition">
-                          📥 Export ข้อมูลระบบทั้งหมด (JSON)
-            </button>
-                <button onclick="devClearCache()" class="bg-red-900/30 hover:bg-red-900/50 text-red-400 border border-red-500/30 px-3 py-2 rounded text-xs font-bold transition">
-                          🗑️ รีเซ็ต/ล้างค่า LocalStorage ทั้งหมด
-            </button>
-                <button onclick="devCheckStatus()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2 rounded text-xs font-bold transition">
-                        🔍 เช็กสถานะตัวแปรระบบ
-           </button>
-     </div>
-</div>
-           <!-- 🧾 ฟอร์มออกใบเสร็จรับเงินสำหรับแอดมิน -->
-<div class="bg-darkCard border-2 border-electricGold rounded-xl p-6 shadow-2xl mt-6">
-    <h3 class="text-electricGold font-bold text-base mb-2 flex items-center gap-2">
-        🧾 ระบบออกใบเสร็จรับเงิน (Tiprat construction LP)
-    </h3>
-    <p class="text-xs text-slate-400 mb-4">กรอกข้อมูลผู้จ่ายเงินและยอดเงินเพื่อออกใบเสร็จรับเงินอย่างเป็นทางการ</p>
-
-    <form id="quickReceiptForm" onsubmit="generateCustomReceipt(event)" class="space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-                <label class="block text-xs text-slate-300 mb-1">ชื่อผู้จ่ายเงิน / บริษัท:</label>
-                <input type="text" id="payerName" required placeholder="เช่น คุณสมชาย ใจดี หรือชื่อบริษัทลูกค้า" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-electricGold">
-            </div>
-            <div>
-                <label class="block text-xs text-slate-300 mb-1">รายการชำระเงิน:</label>
-                <input type="text" id="payerItem" required placeholder="เช่น ค่าสมัครสมาชิก VIP 1 ปี / ค่าสปอนเซอร์ Sidebar" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-electricGold">
-            </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-                <label class="block text-xs text-slate-300 mb-1">จำนวนเงิน (บาท):</label>
-                <input type="number" id="payerAmount" required placeholder="เช่น 3990" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-electricGold">
-            </div>
-            <div>
-                <label class="block text-xs text-slate-300 mb-1">เบอร์โทรศัพท์ติดต่อ:</label>
-                <input type="tel" id="payerPhone" placeholder="0812345678" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-electricGold">
-            </div>
-        </div>
-
-        <button type="submit" class="w-full bg-electricGold text-darkBase font-bold py-3 rounded-xl text-xs hover:bg-amber-400 transition shadow-lg">
-            🖨️ สร้างและพิมพ์ใบเสร็จรับเงินทันที
-        </button>
-    </form>
-</div>
-                     <!-- 📊 ตารางแอดมิน: รายการจองสปอนเซอร์ (Sponsor Queue) -->
-                        <div class="bg-darkCard border border-slate-800 rounded-xl p-6 shadow-xl mt-6">
-   
-                            <h4 class="text-base font-bold text-electricGold mb-3">📋 รายการผู้สนใจจองสปอนเซอร์ (Sponsor Queue)</h4>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left text-sm text-slate-300">
-                                    <thead class="bg-slate-900 text-xs text-electricGold uppercase border-b border-slate-800">
-                                        <tr>
-                                            <th class="py-3 px-4">ชื่อแบรนด์ / บริษัท / โครงการ</th>
-                                            <th class="py-3 px-4">สถานะการติดต่อ</th>
-                                            <th class="py-3 px-4 text-center">จัดการคำขอ</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="adminSponsorQueueList">
-                                        <!-- รายการจะถูกเรนเดอร์อัตโนมัติด้วย JavaScript -->
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                        <!-- Modal แสดงใบเสร็จ Tiprat Construction -->
-<div id="receiptModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-    <div class="bg-darkCard border-2 border-electricGold rounded-xl p-6 max-w-md w-full relative text-slate-100 shadow-2xl">
-        <button onclick="closeReceiptModal()" class="absolute top-3 right-3 text-slate-400 hover:text-white text-lg">✕</button>
-        
-        <!-- หัวบริษัทตามบรีฟ -->
-        <div class="text-center border-b border-slate-700 pb-4 mb-4 space-y-1">
-            <h2 class="text-base font-bold text-neonEmerald">Tiprat construction Limited Partnership</h2>
-            <p class="text-[11px] text-slate-400">ถนน ลาดปลาเค้า แขวงอนุสาวรีย์ เขตบางเขน กรุงเทพมหานคร</p>
-            <p class="text-[11px] text-slate-400">Tel: 094-112-2425</p>
-            <div class="pt-2">
-                <span class="text-xs bg-electricGold/20 text-electricGold px-3 py-1 rounded-full font-semibold">ใบเสร็จรับเงิน / ใบกำกับภาษีอย่างย่อ</span>
-            </div>
-        </div>
-        
-        <!-- รายละเอียดใบเสร็จ -->
-        <div class="space-y-2 text-xs text-slate-300 mb-6 bg-slate-900/60 p-4 rounded-lg border border-slate-800">
-            <div class="flex justify-between"><span>เลขที่ใบเสร็จ:</span> <span id="recNo" class="font-mono text-electricGold">REC-2026-001</span></div>
-            <div class="flex justify-between"><span>วันที่ออก:</span> <span id="recDate">1 สิงหาคม 2526</span></div>
-            <div class="flex justify-between"><span>นามผู้จ่ายเงิน:</span> <span id="recCustomer" class="text-white font-semibold">-</span></div>
-            <div class="flex justify-between"><span>เบอร์โทร:</span> <span id="recPhone" class="text-slate-400">-</span></div>
-            <div class="flex justify-between"><span>รายการ:</span> <span id="recItem" class="text-white">-</span></div>
-            <div class="flex justify-between text-sm font-bold pt-3 border-t border-slate-700">
-                <span>ยอดชำระสุทธิ:</span> <span id="recPrice" class="text-neonEmerald">0.00 บาท</span>
-            </div>
-        </div>
-
-        <div class="flex gap-2">
-            <button onclick="printReceiptOnly()" class="flex-1 bg-electricGold text-darkBase font-bold py-2.5 rounded-lg text-xs hover:bg-amber-400 transition shadow">
-                🖨️ พิมพ์ใบเสร็จ / บันทึก PDF
-            </button>
-            <button onclick="closeReceiptModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 py-2.5 px-4 rounded-lg text-xs">
-                ปิด
-            </button>
-        </div>
-    </div>
-</div>
-
-                        <!-- โครงสร้าง Modal พรีวิวรูปแบนเนอร์ (เพิ่มปุ่มเลือกตำแหน่งตรงนี้ครับเพื่อน) -->
-                        <div id="imageModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-                        <div class="bg-darkCard border border-electricGold rounded-xl p-4 max-w-lg w-full relative">
-                            <!-- ปุ่มปิด Modal -->
-                        <button onclick="closeModal()" class="absolute top-3 right-3 text-slate-400 hover:text-white text-lg">✕</button>
-        
-                            <h3 class="text-electricGold font-bold text-sm mb-3">🎯 ตัวอย่างรูปภาพแบนเนอร์โฆษณา และเลือกตำแหน่งแสดงผล</h3>
-        
-                               <!-- รูปภาพพรีวิว -->
-                        <div class="w-full h-64 bg-slate-950 rounded-lg overflow-hidden border border-slate-800 flex items-center justify-center mb-4">
-                        <img id="modalImagePreview" src="" class="w-full h-full object-contain" alt="Banner Preview">
-                        </div>
-
-                            <!-- 🎛️ เพิ่มปุ่มให้แอดมินกดเลือกส่งไปแสดงผลตามช่องต่างๆ ตรงนี้ครับเพื่อน -->
-                        <div class="grid grid-cols-3 gap-2">
-                        <button onclick="assignBannerToSlot(1)" class="bg-electricGold/20 hover:bg-electricGold text-electricGold hover:text-darkBase border border-electricGold text-xs font-bold py-2 px-3 rounded transition">
-                           📌 ลง Sidebar ช่อง 1                          
-                    </button>
-                        <button onclick="assignBannerToSlot(2)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-bold py-2 px-3 rounded transition">
-                             📌 ลง Sidebar ช่อง 2
-                     </button>
-                        <button onclick="assignBannerToSlot(3)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-bold py-2 px-3 rounded transition">
-                           📌 ลง Sidebar ช่อง 3
-                     </button>
-                
-                     </div>
-                </div>
             </div>
 
         </section>
     </main>
+               
+<div id="imageGalleryModal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md hidden overflow-y-auto p-4 md:p-6">
+       
+    
+    <div class="min-h-full flex items-center justify-center">
+        <div class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            
+              
+<div class="hidden lg:flex lg:col-span-2 bg-slate-900/90 border border-green-500/30 rounded-2xl p-4 text-center text-white backdrop-blur-sm self-stretch flex-col justify-between shadow-xl">
+    
+    
+    <div>
+        <span class="inline-block bg-green-500/20 text-green-400 text-xs font-bold px-2.5 py-1 rounded-full mb-3">📢 SPONSOR</span>
+        <h3 class="text-sm font-bold text-green-300 mb-1">พื้นที่โฆษณาขวา</h3>
+        <p class="text-xs text-gray-300 mb-3">บริการรับทำเว็บ เขียนโปรแกรม และพัฒนาระบบครบวงจร</p>
+    </div>
 
-    <!-- Footer -->
+    
+    <div class="my-3 flex-1 flex items-center justify-center">
+        <a href="https://line.me/ti/p/mcVEpX7Xcx" target="_blank" class="block w-full h-full min-h-[220px] overflow-hidden rounded-xl border border-green-500/40 hover:opacity-95 transition shadow-inner">
+            <img src="images/banner-right.webp" alt="Sponsor Banner Right" class="w-full h-full object-cover">
+        </a>
+    </div>
+
+    
+    <div>
+        <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 mb-3">
+            <p class="text-[11px] text-gray-400">สนับสนุนระบบโดย</p>
+            <p class="text-xs font-bold text-amber-400">ZEE HOME THAILAND</p>
+        </div>
+        <a href="https://line.me/ti/p/mcVEpX7Xcx" target="_blank" class="block bg-green-500 hover:bg-green-600 text-gray-900 text-xs font-bold py-2.5 px-3 rounded-xl transition shadow-md">
+            คุยกับเราทันที
+        </a>
+    </div>
+</div>
+
+            
+            <div class="col-span-1 lg:col-span-8 flex flex-col items-center justify-center w-full">
+                
+                
+                
+<div class="relative w-full flex items-center justify-between mb-2 px-1">
+    <div></div> 
+    <span id="modalImageCounter" class="inline-block bg-slate-800/80 text-white px-3 py-1 rounded-full text-sm font-medium">
+        1 / 1
+    </span>
+    <button onclick="closeGalleryModal()" class="bg-slate-800/80 hover:bg-red-600 text-white p-2 rounded-full transition-colors duration-200 shadow-md flex items-center justify-center cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+    </button>
+</div>
+
+                
+                <div class="relative w-full flex items-center justify-center overflow-hidden rounded-2xl bg-black/50 shadow-2xl border border-white/10 mb-4">
+                    <img id="modalGalleryImage" src="" alt="Gallery Image" class="max-w-full max-h-[55vh] object-contain transition-all duration-300">
+                    
+                    
+                    <button onclick="prevGalleryImage()" class="absolute left-3 bg-black/60 hover:bg-black text-white p-3 rounded-full transition backdrop-blur-sm shadow-lg">❮</button>
+                    <button onclick="nextGalleryImage()" class="absolute right-3 bg-black/60 hover:bg-black text-white p-3 rounded-full transition backdrop-blur-sm shadow-lg">❯</button>
+                </div>
+
+                
+                <div class="bg-white rounded-2xl p-6 shadow-2xl text-left text-gray-800 w-full border border-gray-100">
+                    
+                    
+                    <div class="border-b pb-4 mb-4">
+                        <span id="modalBadge" class="inline-block bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-1 rounded-full mb-2"></span>
+                        <h2 id="modalTitle" class="text-2xl font-bold text-gray-900 mb-2"></h2>
+                        <p id="modalLocation" class="text-gray-500 text-sm mb-3"></p>
+                        <div id="modalPrice" class="text-3xl font-extrabold text-green-700"></div>
+                    </div>
+
+                    
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-gray-50 p-4 rounded-xl text-center border">
+                            <div class="text-gray-500 text-xs mb-1">📐 ขนาดพื้นที่</div>
+                            <div id="modalArea" class="text-lg font-bold text-gray-800">-</div>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl text-center border">
+                            <div class="text-gray-500 text-xs mb-1">🛏️ ห้องนอน</div>
+                            <div id="modalBedrooms" class="text-lg font-bold text-gray-800">-</div>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl text-center border">
+                            <div class="text-gray-500 text-xs mb-1">🛁 ห้องน้ำ</div>
+                            <div id="modalBathrooms" class="text-lg font-bold text-gray-800">-</div>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl text-center border">
+                            <div class="text-gray-500 text-xs mb-1">🚗 ที่จอดรถ</div>
+                            <div id="modalParking" class="text-lg font-bold text-gray-800">-</div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="mb-6">
+                        <h3 class="font-bold text-lg text-gray-900 mb-2">✨ จุดเด่นและรายละเอียด</h3>
+                        <p id="modalHighlights" class="text-gray-600 text-sm leading-relaxed mb-4">-</p>
+                    </div>
+
+                    
+                    <div class="mb-6 bg-amber-50 border border-amber-200 rounded-xl p-4">
+                        <h3 class="font-bold text-md text-amber-900 mb-2">🎁 รายการของแถมจัดเต็ม</h3>
+                        <ul id="modalGifts" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-amber-800">
+                            
+                        </ul>
+                    </div>
+                      
+<div id="modalContactContainer" class="w-full pt-2"></div>
+
+                </div>
+            </div>
+                 
+<div class="hidden lg:flex lg:col-span-2 bg-slate-900/90 border border-amber-500/30 rounded-2xl p-4 text-center text-white backdrop-blur-sm self-stretch flex-col justify-between shadow-xl">
+    
+    
+    <div>
+        <span class="inline-block bg-amber-500/20 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-full mb-3">📢 SPONSOR</span>
+        <h3 class="text-sm font-bold text-amber-300 mb-1">พื้นที่โฆษณาซ้าย</h3>
+        <p class="text-xs text-gray-300 mb-3">ฝากประกาศบ้าน คอนโด หรือโปรโมชันพิเศษ</p>
+    </div>
+
+    
+    <div class="my-3 flex-1 flex items-center justify-center">
+        <a href="https://line.me/ti/p/mcVEpX7Xcx" target="_blank" class="block w-full h-full min-h-[220px] overflow-hidden rounded-xl border border-amber-500/40 hover:opacity-95 transition shadow-inner">
+            <img src="images/banner-left.webp" alt="Sponsor Banner Left" class="w-full h-full object-cover">
+        </a>
+    </div>
+
+    
+    <div>
+        <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 mb-3">
+            <p class="text-[11px] text-gray-400">ขนาด 12,000 บาท/เดือน</p>
+            <p class="text-xs font-bold text-green-400">คุ้มค่า โคตรปัง!</p>
+        </div>
+        <a href="https://line.me/ti/p/mcVEpX7Xcx" target="_blank" class="block bg-amber-500 hover:bg-amber-600 text-gray-900 text-xs font-bold py-2.5 px-3 rounded-xl transition shadow-md">
+            ติดต่อลงโฆษณา
+        </a>
+    </div>
+</div>  
+               
+<div class="col-span-1 lg:col-span-12 mt-4 bg-slate-900/90 border border-cyan-500/30 rounded-2xl p-4 text-white backdrop-blur-sm shadow-xl flex flex-col gap-3">
+    
+    
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+            <span class="bg-cyan-500/20 text-cyan-400 text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap">🌟 TOP SPONSOR</span>
+            <h4 class="text-xs sm:text-sm font-bold text-cyan-300">พื้นที่โฆษณาแนวนอนพรีเมียม (Bottom Banner)</h4>
+        </div>
+        <p class="text-[11px] text-gray-300">โปรโมทโครงการบ้าน คอนโด หรือแบรนด์ของคุณให้ปังยิ่งขึ้น</p>
+    </div>
+
+    
+    <a href="https://line.me/ti/p/mcVEpX7Xcx" target="_blank" class="block w-full overflow-hidden rounded-xl border border-cyan-500/40 hover:opacity-95 transition shadow-inner">
+        <img src="images/banner-bottom.webp" alt="Sponsor Banner Bottom" class="w-full h-28 sm:h-36 object-cover">
+    </a>
+
+    
+    <div class="flex items-center justify-between pt-1 border-t border-slate-800">
+        <div class="text-left">
+            <p class="text-[10px] text-gray-400">สนใจลงโฆษณาติดต่อ</p>
+            <p class="text-xs font-bold text-green-400">LINE: mcVEpX7Xcx</p>
+        </div>
+        <a href="https://line.me/ti/p/mcVEpX7Xcx" target="_blank" class="bg-cyan-500 hover:bg-cyan-600 text-gray-900 text-xs font-bold py-2 px-4 rounded-xl transition shadow-md whitespace-nowrap">
+            ติดต่อลงแบนเนอร์นี้
+        </a>
+    </div>
+
+</div>
+          
+    </div>
+</div>
+  
+</div>
+    </div>
+</div>
+
+    
     <footer class="bg-darkCard border-t border-slate-800 py-6 text-center text-xs text-slate-500">
         <p>&copy; 2026 Zee Home Thailand.com — All Rights Reserved. (Dark Mode Powered by Sky Best GM)</p>
     </footer>
-
-    <form id="vipPostForm"></form>
+    <p class="mt-2 text-amber-400">🔥 ยอดผู้เข้าชมเว็บไซต์รวม: <span id="visitor-counter">กำลังโหลด...</span> คน</p>
+    <script src="vipData.js"></script>
+    <script src="vip-app.js"></script>
     <script src="app.js?v=2"></script>
+    <script>
+        // โหลดค่าตัวเลขปัจจุบันจาก localStorage (ถ้ายังไม่มี เริ่มที่ 1,441)
+        let visitorCount = parseInt(localStorage.getItem('zeehome_visitors')) || 9787;
+        const countEl = document.getElementById('visitor-count');
+        
+        if (countEl) {
+            countEl.textContent = visitorCount.toLocaleString();
+        }
+    
+        // ดักจับการคลิกปุ่มเพื่อเพิ่มทีละ 50 และบันทึกค่า
+        const contactBtn = document.getElementById('contact-btn');
+        if (contactBtn) {
+            contactBtn.addEventListener('click', function() {
+                visitorCount += 50;
+                localStorage.setItem('zeehome_visitors', visitorCount);
+                if (countEl) {
+                    countEl.textContent = visitorCount.toLocaleString();
+                }
+            });
+        }
+    </script>    
+    
+<div id="vipModal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md hidden overflow-y-auto p-4 md:p-8 flex items-center justify-center">
+    <div class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-darkBase p-6 rounded-2xl shadow-2xl relative">
+      
+      
+      <button onclick="closeVipModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl font-bold">✕</button>
+  
+      
+      <div class="lg:col-span-7">
+        <div class="relative rounded-xl overflow-hidden bg-black/50 aspect-video flex items-center justify-center">
+          <img id="modalMainImage" src="" alt="Property Image" class="max-h-full max-w-full object-contain">
+        </div>
+        
+        <div class="flex justify-between mt-4">
+          <button onclick="prevImage()" class="bg-gray-800 text-white px-4 py-2 rounded-lg">◀ ก่อนหน้า</button>
+          <span id="imageCounter" class="text-white self-center">1 / 1</span>
+          <button onclick="nextImage()" class="bg-gray-800 text-white px-4 py-2 rounded-lg">ถัดไป ▶</button>
+        </div>
+      </div>
+  
+      
+      <div class="lg:col-span-5 flex flex-col justify-between">
+        <div>
+          <span id="modalBadge" class="inline-block bg-green-500/20 text-green-400 text-xs font-bold px-2.5 py-1 rounded-full mb-2"></span>
+          <h2 id="modalTitle" class="text-2xl font-bold text-white mb-2"></h2>
+          <p id="modalLocation" class="text-sm text-gray-400 mb-4"></p>
+          <div id="modalPrice" class="text-3xl font-extrabold text-green-400 mb-6"></div>
+  
+          
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 text-center">
+            <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+              <span class="block text-xs text-gray-400">ขนาดพื้นที่</span>
+              <span id="modalArea" class="font-bold text-white"></span>
+            </div>
+            <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+              <span class="block text-xs text-gray-400">ประเภท/ชั้น</span>
+              <span id="modalBedrooms" class="font-bold text-white"></span>
+            </div>
+            <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+              <span class="block text-xs text-gray-400">ห้องน้ำ</span>
+              <span id="modalBathrooms" class="font-bold text-white"></span>
+            </div>
+            <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+              <span class="block text-xs text-gray-400">ที่จอดรถ</span>
+              <span id="modalParking" class="font-bold text-white"></span>
+            </div>
+          </div>
+  
+          
+          <div class="mb-6 bg-amber-50/5 border border-amber-200/20 rounded-xl p-4">
+            <h3 class="text-bold text-md text-amber-400 mb-2">📌 จุดเด่นและรายละเอียด</h3>
+            <p id="modalHighlights" class="text-sm text-gray-300"></p>
+          </div>
+  
+          
+          <div class="mb-6 bg-slate-800/50 border border-slate-700 rounded-xl p-4">
+            <h3 class="text-bold text-md text-amber-300 mb-2">🎁 รายการของแถมจัดเต็ม</h3>
+            <ul id="modalGifts" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-300">
+              
+            </ul>
+          </div>
+        </div>
+  
+    
+<div class="flex flex-col w-full mt-4 gap-3">
+    <div class="flex gap-2 w-full">
+        <a href="https://line.me/R/ti/p/@prestontownhome" target="_blank" class="flex-1 bg-green-600 hover:bg-green-700 text-center py-2.5 rounded-xl text-white font-bold transition-all shadow-lg flex items-center justify-center gap-2">
+            📱 แอด LINE สอบถาม
+        </a>
+        <a id="modalPhoneBtn" href="#" class="flex-1 bg-amber-600 hover:bg-amber-700 text-center py-2.5 rounded-xl text-white font-bold transition-all shadow-lg flex items-center justify-center gap-2">
+            📞 โทรด่วน: <span id="modalPhoneText">093-695-5665</span>
+        </a>
+    </div>
+
+    
+    <div class="text-center py-1">
+        <span class="text-xs text-slate-400">
+            LINE ID: <strong class="text-green-400">@prestontownhome</strong>
+        </span>
+    </div>
+</div>
+      </div>
+    </div>
+  </div>
+  
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"addc3fc32c4842e0ba95ae7ca58f9a15","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
+

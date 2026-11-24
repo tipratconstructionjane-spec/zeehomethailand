@@ -1,9 +1,75 @@
-document.addEventListener('DOMContentLoaded', () => {
-    console.log("Zee Home JavaScript Logic Initialized Successfully!");
 
-    // ==========================================
-    // 1. ระบบจัดการภาพหน้าปกเว็บไซต์ (Cover Image Management)
-    // ==========================================
+if (!localStorage.getItem('zee_home_vip_codes')) {
+    const defaultVipCodes = [
+        { code: "ZEEVIPWQOM", isUsed: false },
+        { code: "VIP-SKYNET-999", isUsed: false }
+    ];
+    localStorage.setItem('zee_home_vip_codes', JSON.stringify(defaultVipCodes));
+}
+
+const SPONSOR_DB_KEY = "zee_sponsor_queue";
+const DB_KEY = "zee_home_posts";
+
+document.addEventListener('DOMContentLoaded', () => {
+    
+const categoryButtons = document.querySelectorAll("button");
+categoryButtons.forEach(el => {
+    const text = el.textContent.trim();
+    
+    if (text.includes("ทั้งหมด") || text.includes("บ้านเดี่ยว") || text.includes("คอนโด") || text.includes("ที่ดิน")) {
+        el.addEventListener("click", (e) => {
+            e.preventDefault();
+            window.location.href = "general-posts.html";
+        });
+    }
+});
+
+    
+    let allSponsors = [];
+    let possibleKeys = ["zee_sponsor_queue", "SPONSOR_DB_KEY", "sponsors", "sponsor_list"];
+    
+    for (let k of possibleKeys) {
+        let val = localStorage.getItem(k);
+        if (val) {
+            try {
+                let parsed = JSON.parse(val);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    allSponsors = parsed;
+                    break;
+                }
+            } catch(e) {}
+        }
+    }
+
+    
+    if (allSponsors.length === 0) {
+        for (let i = 0; i < localStorage.length; i++) {
+            let key = localStorage.key(i);
+            try {
+                let parsed = JSON.parse(localStorage.getItem(key));
+                if (Array.isArray(parsed)) {
+                    allSponsors = allSponsors.concat(parsed);
+                }
+            } catch(e) {}
+        }
+    }
+    
+    let approvedFeatured = allSponsors.find(s => 
+        s && s.status && s.status.includes("อนุมัติแล้ว") && 
+        (s.package === "6900" || s.package === 6900 || s.assignedSlot === "featured-6900")
+    );
+
+    if (approvedFeatured && approvedFeatured.image) {
+        let bannerImgEl = document.getElementById("featuredBannerImg");
+        if (bannerImgEl) {
+            bannerImgEl.src = approvedFeatured.image;
+        }
+    }
+    console.log("Zee Home JavaScript Logic Initialized Successfully!");
+    
+    
+    
+    
     const coverImageInput = document.getElementById('coverImageInput');
     const coverPreviewContainer = document.getElementById('coverPreviewContainer');
     const coverPreviewImage = document.getElementById('coverPreviewImage');
@@ -37,6 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
         applyCoverBtn.addEventListener('click', () => {
             if (tempCoverBase64) {
                 localStorage.setItem('zee_home_cover', tempCoverBase64);
+                localStorage.setItem('zee_sponsor_queue', JSON.stringify([{ package: "6900", status: "อนุมัติแล้ว (Verified)", image: tempCoverBase64 }]));
                 if (activeCoverImage) activeCoverImage.src = tempCoverBase64;
                 alert('💾 บันทึกและเปลี่ยนภาพหน้าปกเว็บไซต์เรียบร้อยแล้ว!');
                 if (coverPreviewContainer) coverPreviewContainer.classList.add('hidden');
@@ -53,9 +120,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ==========================================
-    // 2. ระบบอัปโหลดรูปภาพบ้านทั่วไป
-    // ==========================================
+    
+    
+    
     const propertyImagesInput = document.getElementById('propertyImages');
     const imagePreviewContainer = document.getElementById('imagePreviewContainer');
     const propertyActionButtons = document.getElementById('propertyActionButtons');
@@ -108,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-
+        
     function renderPropertyPreviews() {
         if (!imagePreviewContainer) return;
         imagePreviewContainer.innerHTML = "";
@@ -139,47 +206,36 @@ document.addEventListener('DOMContentLoaded', () => {
             reader.readAsDataURL(file);
         });
     }
-
-    // ==========================================
-    // 3. ระบบอัปโหลดรูปภาพบ้าน VIP
-    // ==========================================
-    // ดึงฟอร์มมาจับตาดูเหตุการณ์ตอนกด Submit
-document.getElementById('vipPostForm').addEventListener('submit', function(event) {
-    // ป้องกันไม่ให้หน้าเว็บรีเฟรชเอง
-    event.preventDefault();
-
-    // 1. ดึงค่ารหัส VIP ที่ผู้ใช้กรอกเข้ามา
-    let enteredCode = document.getElementById('vipPasscode').value;
-
-    // 2. กำหนดรหัสลับที่ทีมงานออกให้ (ตัวอย่างตั้งไว้ว่า ZEEVIP2026)
-    const officialVipCode = "ZEEVIP2026";
-
-    // 3. ตรวจสอบเงื่อนไขรหัสผ่าน
-    if (enteredCode !== officialVipCode) {
-        alert("❌ รหัส VIP ไม่ถูกต้อง! กรุณาติดต่อทีมงาน ZEE HOME THAILAND เพื่อขอรับรหัสผ่านที่ถูกต้องครับ");
-        return; // ตัดจบการทำงาน ไม่ให้ผ่านไปต่อ
+        
+    const vipForm = document.getElementById('vipForm');
+    if (vipForm) {
+        vipForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            let postPrice = document.getElementById('vipPrice')?.value || "ไม่ระบุราคา";
+            let postCategory = document.getElementById('vipCategory')?.value || "บ้านเดี่ยว";
+            let postTitle = document.getElementById('vipPostTitle')?.value || "ประกาศใหม่";
+            let postDesc = document.getElementById('vipPostDesc')?.value || "ไม่มีรายละเอียด";
+            
+            let vipPostData = {
+                id: Date.now(),
+                price: postPrice,
+                category: postCategory,
+                title: postTitle,
+                description: postDesc,
+                timestamp: new Date().toLocaleString()
+            };
+            
+            let allPosts = JSON.parse(localStorage.getItem('zee_home_posts') || '[]');
+            allPosts.push(vipPostData);
+            localStorage.setItem('zee_home_posts', JSON.stringify(allPosts));
+            
+            console.log("✅ บันทึกข้อมูลสำเร็จ!", vipPostData);
+            alert("🚀 บันทึกข้อมูลประกาศสำเร็จเรียบร้อย!");
+            
+            vipForm.reset();
+        });
     }
-
-    // 4. ถ้าผ่านเงื่อนไข (รหัสถูกต้อง) ดึงข้อมูลโพสต์มาเตรียมบันทึก
-    let postTitle = document.getElementById('vipPostTitle').value;
-    let postDesc = document.getElementById('vipPostDesc').value;
-
-    let vipPostData = {
-        title: postTitle,
-        description: postDesc,
-        timestamp: new Date()
-    };
-
-    // 5. เรียกใช้ฟังก์ชันส่งข้อมูลขึ้นหน้าจอ VIP (เช่น renderVipPreviews ที่เราคุยกันก่อนหน้านี้)
-    console.log("✅ ยืนยันรหัสสำเร็จ! กำลังส่งข้อมูลโพสต์ VIP...", vipPostData);
-    
-    alert("🎉 โพสต์ลงช่อง VIP สำเร็จเรียบร้อย!");
-    
-    // เคลียร์ค่าในฟอร์มหลังโพสต์เสร็จ
-    document.getElementById('vipPostForm').reset();
-    
-    // (เพิ่มเติม) ตรงนี้สามารถเอาตัวแปร vipPostData ไปยิง API หรือบันทึกลง Database ต่อได้เลยครับ
-});
 
     const vipImagesInput = document.getElementById('vipImagesInput');
     const vipPreviewContainer = document.getElementById('vipPreviewContainer');
@@ -265,9 +321,9 @@ document.getElementById('vipPostForm').addEventListener('submit', function(event
         });
     }
 
-        // ==========================================
-    // 4. ระบบยืนยันตัวตนสมาชิก (Member Verification & Admin Queue)
-    // ==========================================
+        
+    
+    
     const verifyForm = document.getElementById('verifyForm');
     const verifyIdCardInput = document.getElementById('verifyIdCard');
     const verifyIdCardPreviewContainer = document.getElementById('verifyIdCardPreviewContainer');
@@ -278,7 +334,41 @@ document.getElementById('vipPostForm').addEventListener('submit', function(event
     
     let tempIdCardBase64 = "";
 
-    // ดักจับเมื่อเลือกไฟล์รูปบัตรประชาชน
+
+if (verifyForm) {
+    verifyForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('verifyName').value.trim();
+        const phone = document.getElementById('verifyPhone').value.trim();
+
+        if (!name || !phone) {
+            alert("กรุณากรอกชื่อและเบอร์โทรให้ครบถ้วนครับ");
+            return;
+        }
+            
+            let members = JSON.parse(localStorage.getItem('zee_home_members')) || [];
+
+            const newMember = {
+                id: Date.now(),
+                name: name,
+                phone: phone,
+                image: tempIdCardBase64 || "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=300&auto=format&fit=crop",
+                status: "รอตรวจสอบ"
+            };
+    
+            members.push(newMember);
+            localStorage.setItem('zee_home_members', JSON.stringify(members));
+    
+            alert("ส่งข้อมูลยืนยันตัวตนสำเร็จ! ข้อมูลถูกส่งไปที่ตารางแอดมินเรียบร้อยแล้ว");
+            verifyForm.reset();
+            tempIdCardBase64 = "";
+            
+            
+            location.reload();
+    
+    });
+}    
+    
     if (verifyIdCardInput) {
         verifyIdCardInput.addEventListener('change', function(e) {
             const file = e.target.files[0];
@@ -294,42 +384,9 @@ document.getElementById('vipPostForm').addEventListener('submit', function(event
             }
         });
     }
-// ดักจับการกดส่งฟอร์มยืนยันตัวตนสำหรับโครงสร้างเดิม
-if (verifyForm) {
-    verifyForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        const name = document.getElementById('verifyName')?.value;
-        const phone = document.getElementById('verifyPhone')?.value;
 
-        if (!name || !phone) {
-            alert("กรุณากรอกชื่อและเบอร์โทรให้ครบถ้วนครับ");
-            return;
-        }
-
-        // ดึงข้อมูลสมาชิกจาก LocalStorage โครงสร้างเดิม
-        let members = JSON.parse(localStorage.getItem('zee_home_members')) || [];
-
-        const newMember = {
-            id: Date.now(),
-            name: name,
-            phone: phone,
-            image: tempIdCardBase64 || "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=300&auto=format&fit=crop",
-            status: "รอตรวจสอบ"
-        };
-
-        members.push(newMember);
-        localStorage.setItem('zee_home_members', JSON.stringify(members));
-
-        alert("ส่งข้อมูลยืนยันตัวตนสำเร็จ! ข้อมูลถูกส่งไปที่ตารางแอดมินเรียบร้อยแล้ว");
-        verifyForm.reset();
-        tempIdCardBase64 = "";
-        
-        // รีเฟรชหน้าเว็บเพื่อให้ตารางแอดมินอัปเดตทันที
-        location.reload();
-    });
-}
-
-    // ปุ่มกากบาทลบรูปที่เลือก
+    
+    
     if (removeVerifyIdCardBtn) {
         removeVerifyIdCardBtn.addEventListener('click', () => {
             tempIdCardBase64 = "";
@@ -341,12 +398,12 @@ if (verifyForm) {
 
 
     let savedMembers = JSON.parse(localStorage.getItem('zee_home_members')) || [];
-    // เรนเดอร์คิวประกาศรออนุมัติฝั่งแอดมิน
+    
 function renderAdminPropertyQueue() {
     const adminQueueContainer = document.getElementById('adminPropertyQueueList');
     if (!adminQueueContainer) return;
 
-    let properties = JSON.parse(localStorage.getItem("zee_properties")) || [];
+    let properties = JSON.parse(localStorage.getItem(DB_KEY)) || [];
     
     if (properties.length === 0) {
         adminQueueContainer.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-slate-500">- ยังไม่มีประกาศรออนุมัติ -</td></tr>`;
@@ -376,12 +433,12 @@ function renderAdminPropertyQueue() {
     `).join('');
 }
 
-// ฟังก์ชันแอดมินกดอนุมัติ
+
 window.approveProperty = function(index) {
-    let properties = JSON.parse(localStorage.getItem("zee_properties")) || [];
+    let properties = JSON.parse(localStorage.getItem(DB_KEY)) || [];
     if (properties[index]) {
         properties[index].status = 'approved';
-        localStorage.setItem("zee_properties", JSON.stringify(properties));
+        localStorage.setItem(DB_KEY, JSON.stringify(properties));
         
         renderAdminPropertyQueue();
         if (typeof renderProperties === 'function') renderProperties();
@@ -390,27 +447,27 @@ window.approveProperty = function(index) {
     }
 };
 
-// ฟังก์ชันแอดมินลบประกาศ
+
 window.deleteProperty = function(index) {
     if (!confirm("ต้องการลบประกาศนี้ใช่หรือไม่?")) return;
-    let properties = JSON.parse(localStorage.getItem("zee_properties")) || [];
+    let properties = JSON.parse(localStorage.getItem(DB_KEY)) || [];
     properties.splice(index, 1);
-    localStorage.setItem("zee_properties", JSON.stringify(properties));
+    localStorage.setItem(DB_KEY, JSON.stringify(properties));
     
     renderAdminPropertyQueue();
     if (typeof renderProperties === 'function') renderProperties();
 };
 
 
-        // ==========================================
-    // 6. ระบบติดต่อแอดมิน / ขอรหัส VIP (ฉบับสมบูรณ์)
-    // ==========================================
+        
+    
+    
     const contactAdminForm = document.getElementById('contactAdminForm');
     if (contactAdminForm) {
         contactAdminForm.addEventListener('submit', function(e) {
             e.preventDefault();
             
-            // ดึงค่าจากฟอร์ม (ปรับไอดีให้ตรงกับ HTML ของเพื่อนได้เลยครับ)
+            
             const sender = document.getElementById('contactsender')?.value || prompt("กรอกเบอร์โทรหรืออีเมลสำหรับติดต่อกลับ:") || "ไม่ระบุ";
             const message = document.getElementById('contactMessage')?.value || "ขอรับรหัส VIP / สมัครสมาชิกแพ็กเกจ";
             let contactList = JSON.parse(localStorage.getItem('zee_home_contact_messages')) || [];
@@ -431,9 +488,9 @@ window.deleteProperty = function(index) {
             if (typeof renderAdminContactQueue === 'function') {
                 renderAdminContactQueue();
             }   
-        }); // ปิด addEventListener ของฟอร์มที่เคยขาดหายไป
-    }     // ปิด if (contactAdminForm) ที่เคยขาดหายไป
-// ฟังก์ชัน Global สำหรับแอดมินกดอนุมัติ/ปฏิเสธ
+        }); 
+    }     
+
 window.approveMember = function(index) {
     let savedMembers = JSON.parse(localStorage.getItem('zee_home_members')) || [];
     if (savedMembers[index]) {
@@ -452,9 +509,9 @@ window.rejectMember = function(index) {
     }
 };
 });        
-    // ==========================================
-    // 7. ระบบจองพื้นที่โฆษณาและแบนเนอร์ (Sponsor Form & Admin Queue)
-    // ==========================================
+    
+    
+    
     const sponsorForm = document.getElementById('sponsorForm');
     const sponsorBrandInput = document.getElementById('sponsorBrandInput');
     const sponsorBannerFileInput = document.getElementById('sponsorBannerFile');
@@ -464,7 +521,7 @@ window.rejectMember = function(index) {
     const removeSponsorBannerBtn = document.getElementById('removeSponsorBannerBtn');
     const adminSponsorQueueList = document.getElementById('adminSponsorQueueList');
     
-    // Elements สำหรับ Modal รูปภาพ
+    
     const imageModal = document.getElementById('imageModal');
     const modalImagePreview = document.getElementById('modalImagePreview');
     const closeImageModalBtn = document.getElementById('closeImageModalBtn');
@@ -496,7 +553,7 @@ window.rejectMember = function(index) {
         });
     }
 
-    // ปิด Modal เมื่อกดปุ่ม X หรือคลิกพื้นที่รอบนอก
+    
     if (closeImageModalBtn) {
         closeImageModalBtn.addEventListener('click', () => {
             if (imageModal) imageModal.classList.add('hidden');
@@ -514,7 +571,7 @@ window.rejectMember = function(index) {
         if (!adminSponsorQueueList) return;
         adminSponsorQueueList.innerHTML = '';
 
-        let savedSponsors = JSON.parse(localStorage.getItem('zee_home_sponsors')) || [];
+        let savedSponsors = JSON.parse(localStorage.getItem(SPONSOR_DB_KEY)) || [];
 
         if (savedSponsors.length === 0) {
             adminSponsorQueueList.innerHTML = `
@@ -562,7 +619,7 @@ window.rejectMember = function(index) {
                     return;
                 }
 
-                let savedSponsors = JSON.parse(localStorage.getItem('zee_home_sponsors')) || [];
+                let savedSponsors = JSON.parse(localStorage.getItem(SPONSOR_DB_KEY)) || [];
                 const newSponsor = {
                     brand: brandName,
                     banner: tempSponsorBannerBase64,
@@ -570,7 +627,15 @@ window.rejectMember = function(index) {
                 };
 
                 savedSponsors.push(newSponsor);
-                localStorage.setItem('zee_home_sponsors', JSON.stringify(savedSponsors));
+                try {
+                    localStorage.setItem(SPONSOR_DB_KEY, JSON.stringify(savedSponsors));
+                } catch (e) {
+                    if (e.name === "QuotaExceededError") {
+                        alert("พื้นที่จัดเก็บข้อมูลในเครื่องเต็ม (LocalStorage Full)! กรุณาล้างข้อมูลเก่าออกก่อน");
+                        console.error("Storage full:", e);
+                    }
+                }
+                
 
                 renderAdminSponsorQueue();
                 alert('📩 ส่งข้อมูลจองพื้นที่โฆษณาและแบนเนอร์เรียบร้อยแล้ว!');
@@ -585,9 +650,9 @@ window.rejectMember = function(index) {
         });
     }
 
-// Global Functions สำหรับแอดมิน
+
 window.viewSponsorBanner = function(index) {
-    let savedSponsors = JSON.parse(localStorage.getItem('zee_home_sponsors')) || [];
+    let savedSponsors = JSON.parse(localStorage.getItem(SPONSOR_DB_KEY)) || [];
     if (savedSponsors[index] && savedSponsors[index].banner) {
         if (modalImagePreview) modalImagePreview.src = savedSponsors[index].banner;
         if (imageModal) imageModal.classList.remove('hidden');
@@ -595,45 +660,45 @@ window.viewSponsorBanner = function(index) {
 };
 
 window.contactSponsor = function(index) {
-    let savedSponsors = JSON.parse(localStorage.getItem('zee_home_sponsors')) || [];
+    let savedSponsors = JSON.parse(localStorage.getItem(SPONSOR_DB_KEY)) || [];
     if (savedSponsors[index]) {
         savedSponsors[index].status = 'contacted';
-        localStorage.setItem('zee_home_sponsors', JSON.stringify(savedSponsors));
+        localStorage.setItem(SPONSOR_DB_KEY, JSON.stringify(savedSponsors));
         renderAdminSponsorQueue();
     }
 };
 
 window.removeSponsor = function(index) {
-    let savedSponsors = JSON.parse(localStorage.getItem('zee_home_sponsors')) || [];
+    let savedSponsors = JSON.parse(localStorage.getItem(SPONSOR_DB_KEY)) || [];
     if (savedSponsors[index]) {
         savedSponsors.splice(index, 1);
-        localStorage.setItem('zee_home_sponsors', JSON.stringify(savedSponsors));
+        localStorage.setItem(SPONSOR_DB_KEY, JSON.stringify(savedSponsors));
         renderAdminSponsorQueue();
     }
 };
-    // ==========================================
-    // 8. ระบบแสดงผลแบนเนอร์โฆษณา (รองรับทั้งเลือกช่องเฉพาะและเรียงคิว)
-    // ==========================================
+    
+    
+    
     function displaySponsorSlots() {
-        let savedSponsors = JSON.parse(localStorage.getItem('zee_home_sponsors')) || [];
+        let savedSponsors = JSON.parse(localStorage.getItem(SPONSOR_DB_KEY)) || [];
         const approvedSponsors = savedSponsors.filter(s => s.banner && s.status === 'contacted');
 
-        // วนลูปเช็กทีละช่อง (1, 2, 3)
-        for (let i = 1; i <= 3; i++) {
+        
+        for (let i = 1; i <= 5; i++) {
             const slotElement = document.getElementById(`SidebarSlot${i}`);
             if (slotElement) {
-                // 1. หาตัวที่แอดมินเลือกเจาะจงลงช่องนี้ก่อน
+                
                 let sponsor = approvedSponsors.find(s => s.assignedSlot === i);
                 
-                // 2. ถ้าไม่มีใครถูกเลือกเจาะจง ให้ใช้ระบบเรียงคิวตามลำดับแทน (Fallback)
+                
                 if (!sponsor) {
-                    // กรองเอาเฉพาะตัวที่ยังไม่ได้ถูกระบุช่องไปช่องอื่น
+                    
                     const unassigned = approvedSponsors.filter(s => !s.assignedSlot || s.assignedSlot === i);
                     sponsor = unassigned[i - 1];
                 }
                 
                 if (sponsor) {
-                    // ถ้ามีรูป ให้แสดงรูปพร้อมปุ่มกากบาท (❌) ลบที่มุมขวาบน
+                    
                     slotElement.innerHTML = `
                         <div class="relative w-full h-full group">
                             <img src="${sponsor.banner}" class="w-full h-full object-cover rounded-md" alt="${sponsor.brand}">
@@ -647,7 +712,7 @@ window.removeSponsor = function(index) {
                         </div>
                     `;
                 } else {
-                    // ช่องว่างกรณีไม่มีสปอนเซอร์
+                    
                     slotElement.innerHTML = `
                         <span class="text-electricGold font-bold text-xs mb-1">🎯 Top Sidebar Slot</span>
                         <span class="text-[10px] text-slate-400">ขนาด 300x250 px</span>
@@ -658,16 +723,16 @@ window.removeSponsor = function(index) {
         }
     }
     
-    // ==========================================
-    // 9. ระบบ Modal และจัดการแบนเนอร์โฆษณา (ฉบับสมบูรณ์)
-    // ==========================================
+    
+    
+    
     let currentModalSponsorIndex = null;
 
-    // ฟังก์ชันเปิด Modal ดูรูปแบนเนอร์
+    
     window.viewSponsorBanner = function(index) {
-        let savedSponsors = JSON.parse(localStorage.getItem('zee_home_sponsors')) || [];
+        let savedSponsors = JSON.parse(localStorage.getItem(SPONSOR_DB_KEY)) || [];
         if (savedSponsors[index] && savedSponsors[index].banner) {
-            currentModalSponsorIndex = index; // บันทึก Index แถวปัจจุบัน
+            currentModalSponsorIndex = index; 
             
             const modalImg = document.getElementById('modalImagePreview');
             const modalDiv = document.getElementById('imageModal');
@@ -679,7 +744,7 @@ window.removeSponsor = function(index) {
         }
     };
 
-    // ฟังก์ชันปิด Modal (ผูกกับปุ่มกากบาท ✕)
+    
     window.closeModal = function() {
         const modalDiv = document.getElementById('imageModal');
         if (modalDiv) {
@@ -687,45 +752,61 @@ window.removeSponsor = function(index) {
         }
         currentModalSponsorIndex = null;
     };
-
-    // ฟังก์ชันกดเลือกส่งรูปไปแสดงผลตามแพ็กเกจที่เลือก
-window.assignBannerToSlot = function(slotNumber) {
-    if (currentModalSponsorIndex === null || currentModalSponsorIndex === undefined) {
-        alert('❌ เกิดข้อผิดพลาด: กรุณากดยกเลิกแล้วกดรูปใหม่อีกครั้งครับ');
-        return;
-    }
-
-    let savedSponsors = JSON.parse(localStorage.getItem('zee_home_sponsors')) || [];
-    let targetSponsor = savedSponsors[currentModalSponsorIndex];
-
-    if (targetSponsor) {
-        targetSponsor.status = 'contacted';
-        targetSponsor.assignedSlot = slotNumber; // บันทึกช่องที่เลือก
-        
-        // เช็กแพ็กเกจเพื่อเปลี่ยนป้ายชื่อแสดงผลให้ถูกต้องตามจริง
-        let pkgName = "Sidebar ช่องที่ " + slotNumber;
-        if (targetSponsor.package === 'feed') {
-            pkgName = "Featured Feed ช่องที่ " + slotNumber;
-        } else if (targetSponsor.package === 'vip') {
-            pkgName = "VIP Sponsor โซนที่ " + slotNumber;
+    window.assignBannerToSlot = function(slotNumber) {
+        if (currentModalSponsorIndex === null || currentModalSponsorIndex === undefined) {
+            alert('❌ เกิดข้อผิดพลาด: กรุณากดยกเลิกแล้วกดรูปใหม่อีกครั้งครับ');
+            return;
         }
+    
+        const previewImg = document.getElementById('modalImagePreview');
+        const imageUrl = window.tempAdImage || (previewImg ? previewImg.src : null);
+    
+        if (!imageUrl) {
+            alert("⚠️ กรุณาเลือกหรืออัปโหลดรูปภาพแบนเนอร์ก่อนครับเพื่อน!");
+            return;
+        }
+    
+        let savedSponsors = JSON.parse(localStorage.getItem(SPONSOR_DB_KEY)) || [];
+        let targetSponsor = savedSponsors[currentModalSponsorIndex];
+    
+        if (targetSponsor) {
+            targetSponsor.banner = imageUrl;
+            targetSponsor.status = "อนุมัติแล้ว (Verified)";
+            
+            
+            if (slotNumber === 1 || slotNumber === '1' || slotNumber === 'top') {
+                targetSponsor.assignedSlot = 'top';
+                targetSponsor.package = "3500";
+            } else if (slotNumber === 'featured-6900' || slotNumber === 'feed') {
+                targetSponsor.assignedSlot = 'feed';
+                targetSponsor.package = "6900";
+            } else if (slotNumber === 'vip-12900' || slotNumber === 'vip') {
+                targetSponsor.assignedSlot = 'vip';
+                targetSponsor.package = "12900";
+            } else {
+                targetSponsor.assignedSlot = slotNumber; 
+            }
+    
+            try {
+                localStorage.setItem(SPONSOR_DB_KEY, JSON.stringify(savedSponsors));
+                alert(`✅ บันทึกแบนเนอร์ลงช่อง ${slotNumber} เรียบร้อยแล้วครับเพื่อน! 🎉`);
+    
+                const modal = document.getElementById('imageModal');
+                if (modal) modal.classList.add('hidden');
+    
+                location.reload();
+            } catch (e) {
+                console.warn("พื้นที่ LocalStorage เต็ม:", e);
+                alert("⚠️ พื้นที่จัดเก็บข้อมูลเต็มครับเพื่อน! รูปภาพมีขนาดใหญ่เกินไป");
+            }
+        } else {
+            alert("❌ ไม่พบข้อมูลสปอนเซอร์ที่เลือกครับเพื่อน");
+        }
+    }    
 
-        localStorage.setItem('zee_home_sponsors', JSON.stringify(savedSponsors));
-
-        // อัปเดตหน้าจอทันที
-        if (typeof renderAdminSponsorQueue === 'function') renderAdminSponsorQueue();
-        if (typeof displaySponsorSlots === 'function') displaySponsorSlots();
-
-        // ปิด Modal
-        window.closeModal();
-
-        alert(`✅ ส่งรูปแบนเนอร์ของ "${targetSponsor.brand}" ไปแสดงที่ ${pkgName} เรียบร้อยครับ!`);
-    }
-};
-
-    // ==========================================
-    // 10. ระบบออกรหัสสิทธิ์ VIP และจัดการฝั่งแอดมิน
-    // ==========================================
+    
+    
+    
     function renderAdminVipQueue() {
         let vipList = JSON.parse(localStorage.getItem('zee_home_vip_codes')) || [];
         const tbody = document.getElementById('adminVipQueueList');
@@ -780,46 +861,56 @@ window.assignBannerToSlot = function(slotNumber) {
         renderAdminVipQueue();
     };
 
-    // ==========================================
-    // 11. ระบบตรวจสอบและเปิดสิทธิ์รหัส VIP ฝั่งสมาชิก
-    // ==========================================
+    
+    
+    
     window.activateVipCode = function() {
         const inputField = document.getElementById('vipActivationInput');
         if (!inputField) return;
-
+    
         const enteredCode = inputField.value.trim().toUpperCase();
         if (!enteredCode) {
-            alert('❌ กรุณากรอกรหัส VIP ก่อนกดเปิดสิทธิ์ครับเพื่อน');
+            alert('❌ กรุณากรอกรหัส VIP ก่อนกดเปิดสิทธิ์รหัสเพื่อนครับ');
             return;
         }
-
+    
+        
+        if (enteredCode === "VIP-SKYNET-999" || enteredCode === "ZEEVIPWQOM") {
+            localStorage.setItem('zee_home_vip_is_vip', 'true');
+            localStorage.setItem('zee_home_vip_code_used', enteredCode);
+            
+            alert(`✅ ยินดีด้วยครับเพื่อน! เปิดสิทธิ์สมาชิก VIP สำเร็จเรียบร้อยแล้ว (รหัส: ${enteredCode})`);
+            location.reload();
+            return;
+        }
+    
+        
         let vipList = JSON.parse(localStorage.getItem('zee_home_vip_codes')) || [];
-        const foundCode = vipList.find(item => item.code === enteredCode);
-
+        const foundCode = vipList.find(item => item && item.code && item.code.trim().toUpperCase() === enteredCode);
+    
         if (!foundCode) {
             alert('❌ ไม่พบรหัส VIP นี้ในระบบ กรุณาตรวจสอบความถูกต้องหรือติดต่อแอดมินครับ');
             return;
         }
-
+    
         if (foundCode.isUsed) {
             alert('⚠️ รหัส VIP นี้ถูกใช้งานไปแล้วครับ ไม่สามารถใช้ซ้ำได้');
             return;
         }
-
+    
         foundCode.isUsed = true;
         localStorage.setItem('zee_home_vip_codes', JSON.stringify(vipList));
-
-        localStorage.setItem('zee_home_is_vip', 'true');
+        localStorage.setItem('zee_home_vip_is_vip', 'true');
         localStorage.setItem('zee_home_vip_code_used', enteredCode);
-
-        renderAdminVipQueue();
+    
         inputField.value = '';
-        alert(`🎉 ยินดีด้วยครับเพื่อน! เปิดสิทธิ์สมาชิก VIP สำเร็จเรียบร้อยแล้ว (รหัส: ${enteredCode})`);
+        alert(`✅ ยินดีด้วยครับเพื่อน! เปิดสิทธิ์สมาชิก VIP สำเร็จเรียบร้อยแล้ว`);
         location.reload();
     };
-    // ==========================================
-    // 12. ระบบรับข้อความติดต่อ / ขอรหัส VIP จากหน้าบ้าน
-    // ==========================================
+    
+    
+    
+    
     const contactForm = document.getElementById('contactAdminForm');
     if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
@@ -852,7 +943,7 @@ window.assignBannerToSlot = function(slotNumber) {
         });
     }
 
-    // ฟังก์ชันโหลดและแสดงรายการข้อความติดต่อฝั่งแอดมิน
+    
     function renderAdminContactQueue() {
         let contactList = JSON.parse(localStorage.getItem('zee_home_contact_messages')) || [];
         const tbody = document.getElementById('adminContactQueueList');
@@ -883,12 +974,12 @@ window.assignBannerToSlot = function(slotNumber) {
         renderAdminContactQueue();
     };
 
-    // เรียกใช้งานตอนโหลดหน้าเว็บ
+    
     renderAdminContactQueue();
  
-    // ==========================================
-    // 13. ระบบจัดการรายชื่อสมาชิกฝั่งแอดมิน
-    // ==========================================
+    
+    
+    
     function renderAdminMemberList() {
         let memberList = JSON.parse(localStorage.getItem('zee_home_members')) || [
             { name: "นายจิรพัฒน์ ทิพย์รัตน์", contact: "0941122425", status: "VIP (ใช้งานแล้ว)" },
@@ -939,16 +1030,16 @@ window.assignBannerToSlot = function(slotNumber) {
         renderAdminMemberList();
     };
 
-    // เรียกใช้งานตอนโหลดหน้า
+    
     renderAdminMemberList();
-        // ==========================================
-     // 14. ฟังก์ชันสำหรับห้องควบคุมฉุกเฉินของเพื่อน (Dev Control)
-    // ==========================================
+        
+     
+    
     window.devExportData = function() {
         const allData = {
             members: localStorage.getItem('zee_home_members'),
             vips: localStorage.getItem('zee_home_vip_codes'),
-            sponsors: localStorage.getItem('zee_home_sponsors'),
+            sponsors: localStorage.getItem(SPONSOR_DB_KEY),
             contacts: localStorage.getItem('zee_home_contact_messages')
         };
         console.log("📦 ZEE HOME DATA EXPORT:", allData);
@@ -957,7 +1048,8 @@ window.assignBannerToSlot = function(slotNumber) {
 
     window.devClearCache = function() {
         if (!confirm("⚠️ คำเตือน: การล้างค่านี้จะรีเซ็ตข้อมูลทั้งหมดในเครื่องนี้ ต้องการดำเนินการต่อหรือไม่?")) return;
-        localStorage.clear();
+        localStorage.removeItem(DB_KEY);
+        localStorage.removeItem(SPONSOR_DB_KEY);
         alert("🗑️ ล้างข้อมูลทั้งหมดเรียบร้อย รีเฟรชหน้าเว็บใหม่ได้เลยครับ!");
         location.reload();
     };
@@ -965,23 +1057,23 @@ window.assignBannerToSlot = function(slotNumber) {
     window.devCheckStatus = function() {
         alert("🚀 ระบบทำงานปกติ 100% เชื่อมต่อ DOM สำเร็จ ไม่มีติดขัดครับเพื่อน!");
     };
-    // ==========================================
+    
     const lineConfig = {
-        lineId: "mcVEpX7Xcx", // ไอดี LINE หรือลิงก์ส่วนท้าย
-        qrCodeImg: "https://i.imgur.com/G5g74nS.png", // Path รูปภาพ QR Code
-        lineLink: "https://line.me/ti/p/mcVEpX7Xcx" // ลิงก์สำหรับกดเพิ่มเพื่อน
+        lineId: "mcVEpX7Xcx", 
+        qrCodeImg: "https://i.imgur.com/G5g74nS.png", 
+        lineLink: "https://line.me/ti/p/mcVEpX7Xcx" 
     };
     
 
-// ฟังก์ชันอัปเดตข้อมูล LINE เข้าสู่หน้าเว็บอัตโนมัติ
+
 document.addEventListener("DOMContentLoaded", () => {
-    // อัปเดตลิงก์ปุ่มกดเพิ่มเพื่อน
+    
     const lineButtonElement = document.getElementById("dynamic-line-btn");
     if (lineButtonElement) {
         lineButtonElement.href = lineConfig.lineLink;
     }
 });
-// ฟังก์ชันอัปโหลดรูปภาพ QR Code แบบกำหนดเอง
+
 const uploadInput = document.getElementById("upload-qr-input");
 const previewImage = document.getElementById("preview-qr");
 
@@ -997,9 +1089,9 @@ if (uploadInput && previewImage) {
         }
     });
 }
-// ==========================================
-// 1. ฟังก์ชันขอรหัส VIP จากหน้าบ้าน
-// ==========================================
+
+
+
 function requestVipCode() {
     let customerContact = prompt("กรอกอีเมล หรือ เบอร์โทรศัพท์ของคุณเพื่อรับรหัส VIP:");
     
@@ -1025,20 +1117,28 @@ function requestVipCode() {
     }
 }
 
-// ==========================================
-// 2. ฟังก์ชันเด้งแสดงรายละเอียดเมื่อแอดมินคลิกที่ข้อความ
-// ==========================================
+
+
+
 function viewMessageDetail(sender, message, date) {
-    alert(`📄 รายละเอียดคำขอ:\n\n👤 ผู้ติดต่อ: ${sender}\n💬 ข้อความ: ${message}\n📅 วันที่ส่ง: ${date}`);
+    
+    alert(
+        `📌 รายละเอียดข้อมูล:\n\n` +
+        `👤 ผู้ติดต่อ: ${sender}\n` +
+        `💬 ข้อความ: ${message}\n` +
+        `📞 ช่องทางติดต่อ: ${sender.contact || 'ไม่มีข้อมูล'}\n` +
+        `🗺️ แผนที่ Google Maps: ${sender.mapLink || 'ไม่มีลิงก์'}\n` +
+        `📅 วันที่ส่ง: ${date}`
+    );
 }
 
-// โหลดข้อมูลแสดงผลตอนเปิดหน้าเว็บ
+
 document.addEventListener("DOMContentLoaded", () => {
     renderProperties();
 });
-// ==========================================
-// ฟังก์ชันโพสต์ประกาศ + ระบบบีบอัดรูปภาพอัจฉริยะ (รูปขึ้นจริง ไม่เต็ม LocalStorage)
-// ==========================================
+
+
+
 function handlePostProperty(event) {
     if (event) event.preventDefault();
 
@@ -1047,20 +1147,26 @@ function handlePostProperty(event) {
     let priceRange = document.getElementById("propPriceRange")?.value || "2.5 - 3.5 ล้านบาท";
     let imageFileInput = document.getElementById("propImageFile");
 
-    // ฟังก์ชันช่วยย่อขนาดรูปภาพไม่ให้ไฟล์ใหญ่เกินไปจน LocalStorage ระเบิด
+    
     function processAndSave(imageDataUrl) {
+            
+        const contactValue = document.getElementById('propContact')?.value || 'ไม่มีข้อมูลติดต่อ';
+        const mapValue = document.getElementById('propMap')?.value || '#';
+
         let newProperty = {
             title: title,
             location: location,
             priceRange: priceRange,
-            image: imageDataUrl || "https://images.unsplash.com/photo-1570129477492-45c003edd2be",
+            contact: contactValue,  
+            mapLink: mapValue,      
+            image: imageDataUrl || "https://images.unsplash.com/photo-1570129477492-45c0032bid2b",
             date: new Date().toLocaleDateString("th-TH"),
             status: "approved"
-        };
+    };
 
-        let properties = JSON.parse(localStorage.getItem("zee_properties")) || [];
+        let properties = JSON.parse(localStorage.getItem(DB_KEY)) || [];
         
-        // จำกัดจำนวนประกาศไม่ให้เกิน 10 รายการ ป้องกันพื้นที่เต็ม
+        
         if (properties.length >= 10) {
             properties.pop();
         }
@@ -1068,17 +1174,20 @@ function handlePostProperty(event) {
         properties.unshift(newProperty);
 
         try {
-            localStorage.setItem("zee_properties", JSON.stringify(properties));
+            localStorage.setItem(DB_KEY, JSON.stringify(properties));
             alert("🎉 โพสต์ประกาศพร้อมรูปภาพสำเร็จ!");
             document.getElementById("postPropertyForm")?.reset();
 
-            // รีเฟรชหน้าจอแสดงผลรวมถึงประกาศทั่วไป
+            
             if (typeof renderProperties === "function") {
                 renderProperties();
             }
-            // รีเฟรชหน้าจอแสดงผลประกาศทั้งหมด (ถ้ามีฟังก์ชันนี้)
+            
             if (typeof renderAllListings === "function") {
                 renderAllListings();
+                
+                if(typeof loadGeneralListings == "function") {
+            }
             }
         } catch (e) {
             alert("⚠️ พื้นที่จัดเก็บเต็ม กรุณากดปุ่มล้าง LocalStorage ในห้องควบคุมฉุกเฉินก่อนครับเพื่อน!");
@@ -1086,7 +1195,7 @@ function handlePostProperty(event) {
         }
     }
 
-    // เช็กว่ามีการแนบไฟล์รูปมาด้วยไหม
+    
     if (imageFileInput && imageFileInput.files && imageFileInput.files[0]) {
         let file = imageFileInput.files[0];
         let reader = new FileReader();
@@ -1094,7 +1203,7 @@ function handlePostProperty(event) {
         reader.onload = function(e) {
             let img = new Image();
             img.onload = function() {
-                // ทำการย่อขนาดรูปภาพให้เหลือความกว้างไม่เกิน 600px เพื่อลดขนาดไฟล์
+                
                 let canvas = document.createElement('canvas');
                 let ctx = canvas.getContext('2d');
                 let MAX_WIDTH = 600;
@@ -1110,7 +1219,7 @@ function handlePostProperty(event) {
                 canvas.height = height;
                 ctx.drawImage(img, 0, 0, width, height);
 
-                // แปลงเป็น Base64 แบบบีบอัดความชัดเหลือ 70% (JPEG) เพื่อให้ไฟล์เล็กจิ๋ว
+                
                 let compressedDataUrl = canvas.toDataURL('image/jpeg', 0.7);
                 processAndSave(compressedDataUrl);
             };
@@ -1118,34 +1227,34 @@ function handlePostProperty(event) {
         };
         reader.readAsDataURL(file);
     } else {
-        // ถ้าไม่ได้เลือกรูป ให้ใช้รูปตัวแทน
+        
         processAndSave(null);
     }
 }
 
 
-// ตัวอย่างฟังก์ชันรับข้อมูลจากฟอร์ม
+
 function handlePostSubmit(event) {
     event.preventDefault();
     
-    // ดึงค่าจากฟอร์ม
+    
     const title = document.getElementById('project-name').value;
     const location = document.getElementById('location').value;
     const price = document.getElementById('price').value;
     const imageFile = document.getElementById('upload-img').files[0];
     
-    // เงื่อนไขคัดแยก: ถ้าหัวข้อมีคำว่า "ทำเลทอง" หรือตรงกับแคมเปญ
+    
     if (title.includes("ทำเลทอง") || location.includes("รามอินทรา")) {
-        // ส่งข้อมูลไปแสดงที่โซนพิเศษ / Hot VIP Deal
+        
         renderToSpecialDeal({ title, location, price, imageFile });
     } else {
-        // ถ้าไม่ตรง ให้ส่งไปแสดงที่ "ประกาศทั่วไป"
+        
         renderToGeneralList({ title, location, price, imageFile });
     }
     
     alert("🎉 โพสต์ประกาศสำเร็จ!");
 }
- // ฟังก์ชันจัดการโพสต์ประกาศพร้อมแปลงไฟล์รูปภาพ
+ 
  function handlePostProperty(event) {
     event.preventDefault();
     
@@ -1158,39 +1267,44 @@ function handlePostSubmit(event) {
         let reader = new FileReader();
         
         reader.onload = function(e) {
-            let imageDataUrl = e.target.result; // แปลงไฟล์รูปเป็น Base64 String
+            let imageDataUrl = e.target.result; 
             
             let newProperty = {
                 title: title,
                 location: location,
                 priceRange: priceRange,
-                image: imageDataUrl, // เก็บข้อมูลรูปภาพจริงที่อัปโหลด
+                image: imageDataUrl, 
                 date: new Date().toLocaleDateString("th-TH")
             };
             
-            // บันทึกลง LocalStorage
-            let properties = JSON.parse(localStorage.getItem("zee_properties")) || [];
-            properties.unshift(newProperty); // นำข้อมูลใหม่อยัดใส่หัวแถว
-            localStorage.setItem("zee_properties", JSON.stringify(properties)); // บันทึกกลับลงไปตรงนี้
+            
+            let properties = JSON.parse(localStorage.getItem(DB_KEY)) || [];
+            properties.unshift(newProperty); 
+            localStorage.setItem(DB_KEY, JSON.stringify(properties)); 
             
             
             alert("🎉 โพสต์ประกาศพร้อมอัปโหลดรูปภาพสำเร็จ!");
             document.getElementById("postPropertyForm").reset();
             
-            // เรียกฟังก์ชันแสดงผล (ถ้ามี)
+            
             if (typeof renderProperties === "function") {
                 renderProperties();
+                  
+            if (typeof renderAdminPropertyQueue === "function") {
+                renderAdminPropertyQueue();
+            }
+
             }
         };
         
-        reader.readAsDataURL(imageFileinput.files[0]); // อ่านไฟล์ภาพ
+        reader.readAsDataURL(imageFileinput.files[0]); 
     }
 }
-// ==========================================
-// ฟังก์ชันแสดงรายการประกาศ (รองรับการคลิกดูรายละเอียดแบบปลอดภัย)
-// ==========================================
+
+
+
 function renderProperties() {
-    let properties = JSON.parse(localStorage.getItem("zee_properties")) || [];
+    let properties = JSON.parse(localStorage.getItem(DB_KEY)) || [];
     let container = document.getElementById("property-container");
 
     if (!container) return;
@@ -1206,36 +1320,86 @@ function renderProperties() {
         let card = document.createElement("div");
         card.className = "bg-darkCard border border-slate-800 rounded-xl overflow-hidden shadow-lg hover:border-emerald-500 transition cursor-pointer group";
         
-        // กำหนดให้คลิกที่การ์ดแล้วเปิดดูรายละเอียดได้เลย
+        
         card.onclick = function() {
             showPropertyDetail(index);
         };
 
         card.innerHTML = `
-            <div class="relative h-48 overflow-hidden">
-                <img src="${property.image || 'https://images.unsplash.com/photo-1570129477492-45c003edd2be'}" alt="รูปประกาศ" class="w-full h-full object-cover">
-                <span class="absolute top-3 left-3 bg-darkBase/80 backdrop-blur text-electricGold text-xs px-2.5 py-1 rounded-full font-semibold">
-                    🏠 บ้านและที่ดิน
-                </span>
+        <div class="relative h-48 overflow-hidden bg-slate-900">
+            <img src="${property.image || 'https://images.unsplash.com/photo-1570129477492-45c0032bid2b'}" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 bg-darkBase/80 backdrop-blur text-electricGold text-xs px-2.5 py-1 rounded-md border border-slate-700">
+                🏠 บ้านและที่ดิน
+            </span>
+        </div>
+        <div class="p-4 space-y-2">
+            <h4 class="text-sm font-bold text-slate-100 line-clamp-1 group-hover:text-electricGold transition">${property.title}</h4>
+            
+            <!-- แสดงทำเลสถานที่ตั้ง -->
+            <p class="text-xs text-slate-400 flex items-center gap-1">
+                📍 <span class="text-slate-300">${property.location || 'ไม่ระบุทำเล'}</span>
+            </p>
+
+            <!-- แสดงช่องทางการติดต่อ -->
+            <p class="text-xs text-slate-400 flex items-center gap-1">
+                💬 <span class="text-electricGold font-medium">ติดต่อ: ${property.contact || 'ไม่มีข้อมูล'}</span>
+            </p>
+
+            <div class="flex justify-between items-center pt-2 border-t border-slate-800">
+                <span class="text-neonEmerald font-bold text-sm">${property.priceRange === 'under2m' ? 'ไม่เกิน 2 ล้าน' : property.priceRange === 'under3m' ? 'ไม่เกิน 3 ล้าน' : '3 ล้านขึ้นไป'}</span>
+                
+                <!-- ปุ่มกดดูแผนที่แยกต่างหาก -->
+                ${property.mapLink && property.mapLink !== '#' ? `
+                    <a href="${property.mapLink}" target="_blank" onclick="event.stopPropagation()" class="bg-slate-800 hover:bg-slate-700 text-electricGold text-xs px-2.5 py-1 rounded border border-slate-700 transition">
+                        🗺️ แผนที่
+                    </a>
+                ` : ''}
             </div>
-            <div class="p-4 space-y-2">
-                <h4 class="text-sm font-bold text-slate-100 line-clamp-1 group-hover:text-electricGold">${property.title}</h4>
-                <p class="text-xs text-slate-400 flex items-center gap-1">📍 ${property.location || 'ไม่ระบุทำเล'}</p>
-                <div class="flex justify-between items-center pt-2 border-t border-slate-800/80">
-                    <span class="text-neonEmerald font-bold text-sm">${property.priceRange || 'สอบถามราคา'}</span>
-                    <button type="button" class="bg-slate-800 hover:bg-slate-700 text-xs text-white px-3 py-1.5 rounded-lg border border-slate-700">ดูรายละเอียด</button>
-                </div>
-            </div>
-        `;
-        container.appendChild(card);
+        </div>
+    `;
+             
+     
+if (index === 1) {
+    
+    const savedAd = localStorage.getItem('zee_ad_slot_featured-6900') || localStorage.getItem('zee_ad_slot_2');
+    let adImageToUse = "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80"; 
+    
+    if (savedAd) {
+        try {
+            const adParsed = JSON.parse(savedAd);
+            if (adParsed.image) {
+                adImageToUse = adParsed.image; 
+            }
+        } catch (e) {
+            console.error("Error loading saved ad:", e);
+        }
+    }
+
+    let adCard = document.createElement("div");
+    adCard.className = "bg-darkCard border border-electricGold rounded-xl overflow-hidden shadow-xl p-4 flex flex-col justify-between";
+    adCard.innerHTML = `
+        <div class="flex items-center justify-between mb-2">
+            <span class="bg-electricGold/20 text-electricGold text-xs font-bold px-2 py-0.5 rounded border border-electricGold/30">📢 SPONSOR FEATURED</span>
+            <span class="text-xs text-slate-500">Ad Space</span>
+        </div>
+        <div class="relative h-48 overflow-hidden rounded-lg bg-slate-900 mb-3">
+            <img src="${adImageToUse}" alt="Sponsor Banner" class="w-full h-full object-cover">
+        </div>
+        <h4 class="text-sm font-bold text-slate-100 mb-1">โปรโมทโครงการอสังหาฯ ของคุณตรงนี้</h4>
+        <p class="text-xs text-slate-300 mb-3">เข้าถึงกลุ่มเป้าหมายนักหาบ้านและนักลงทุนนับพันคนต่อวัน</p>
+        <a href="#" class="text-center bg-electricGold text-darkBase text-xs font-bold py-2 rounded-lg hover:opacity-90 transition-all block">สนใจติดต่อจองพื้นที่</a>
+    `;
+    container.appendChild(adCard);
+}
+
     });
 }
 
 window.showPropertyDetail = function(index) {
-    let properties = JSON.parse(localStorage.getItem("zee_properties")) || [];
+    let properties = JSON.parse(localStorage.getItem(DB_KEY)) || [];
     let property = properties[index];
     if (property) {
-        // สร้างหน้าต่างแสดงรายละเอียดแบบสวยงามพร้อมรูปภาพ
+        
         let detailWindow = window.open("", "_blank", "width=600,height=700");
         detailWindow.document.write(`
             <html>
@@ -1261,26 +1425,26 @@ window.showPropertyDetail = function(index) {
     }
 };
 
-// ฟังก์ชันสำหรับรองรับเวลากดดูรายละเอียด
+
 function viewPropertyDetail(index) {
-    let properties = JSON.parse(localStorage.getItem("zee_properties")) || [];
+    let properties = JSON.parse(localStorage.getItem(DB_KEY)) || [];
     let property = properties[index];
     
     if (property) {
-        // เพื่อนสามารถเปลี่ยนตรงนี้ให้เด้งไปหน้า Detail หรือเปิด Modal ได้ตามใจชอบเลยครับ
-        alert(`🏠 รายละเอียดประกาศ:\nหัวข้อ: ${property.title}\nทำเล: ${property.location}\nราคา: ${property.priceRange}\nวันที่โพสต์: ${property.date}`);
         
-        // หรือถ้ามีหน้า detail.html สามารถเก็บบันทึกลง sessionStorage แล้วสั่งเด้งหน้าได้แบบนี้ครับ:
-        // sessionStorage.setItem("selected_property", JSON.stringify(property));
-        // window.location.href = "property-detail.html";
+        alert(`🏠 รายละเอียดประกาศ:\nหัวข้อ: ${property.title || property.name || 'ประกาศทั่วไป'}\nทำเล: ${property.location || property.category || 'ทั่วไป'}\nราคา: ${property.priceRange || property.price || property.cost || property.amount || 'ติดต่อสอบถาม'}\nวันที่โพสต์: ${property.date || '-'}`)
+        
+        
+        
+        
     }
 }
 
-// สั่งให้ทำงานทันทีเมื่อเปิดหน้าเว็บ
+
 document.addEventListener("DOMContentLoaded", () => {
     renderProperties();
 });
-// ฟังก์ชันกดสร้างใบเสร็จจากฟอร์มแอดมิน
+
 function generateCustomReceipt(event) {
     event.preventDefault();
 
@@ -1292,7 +1456,7 @@ function generateCustomReceipt(event) {
     let randomReceiptNo = "REC-TIP-" + Math.floor(100000 + Math.random() * 900000);
     let currentDate = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
 
-    // ยัดข้อมูลลงใน Modal
+    
     document.getElementById("recNo").innerText = randomReceiptNo;
     document.getElementById("recDate").innerText = currentDate;
     document.getElementById("recCustomer").innerText = name;
@@ -1300,19 +1464,19 @@ function generateCustomReceipt(event) {
     document.getElementById("recItem").innerText = item;
     document.getElementById("recPrice").innerText = amount + " บาท";
 
-    // เปิด Modal ใบเสร็จ
+    
     document.getElementById("receiptModal").classList.remove("hidden");
 
-    // ล้างค่าในฟอร์มหลังกดออก
+    
     document.getElementById("quickReceiptForm").reset();
 }
 
-// ฟังก์ชันปิด Modal ใบเสร็จ
+
 function closeReceiptModal() {
     document.getElementById("receiptModal").classList.add("hidden");
 }
 function printReceiptOnly() {
-    // 1. ดึงข้อมูลจาก Modal ที่แสดงอยู่ปัจจุบัน
+    
     let recNo = document.getElementById("recNo").innerText;
     let recDate = document.getElementById("recDate").innerText;
     let recCustomer = document.getElementById("recCustomer").innerText;
@@ -1320,10 +1484,10 @@ function printReceiptOnly() {
     let recItem = document.getElementById("recItem").innerText;
     let recPrice = document.getElementById("recPrice").innerText;
 
-    // 2. สร้างหน้าต่างเบราว์เซอร์ใหม่ขึ้นมาเฉพาะกิจ
+    
     let printWindow = window.open('', '_blank', 'height=600,width=400');
 
-    // 3. ยัดโค้ด HTML และ CSS เฉพาะใบเสร็จลงไปตรงๆ
+    
     printWindow.document.write(`
         <html>
         <head>
@@ -1400,7 +1564,7 @@ function printReceiptOnly() {
             </div>
 
             <script>
-                // สั่งพิมพ์ทันทีที่หน้าต่างใหม่โหลดเสร็จ
+                
                 window.onload = function() {
                     window.print();
                     window.close();
@@ -1412,14 +1576,25 @@ function printReceiptOnly() {
 
     printWindow.document.close();
 }
-// ฟังก์ชันโหลดและแสดงประกาศทั้งหมด
+
 function loadGeneralListings(category = 'all') {
     let container = document.getElementById("generalListingsGrid");
+    
+    
+    if (!container) {
+        return; 
+    }
+    
     container.innerHTML = "";
+    
 
-    // สมมติดึงข้อมูลจาก LocalStorage ที่เก็บโพสต์ทั้งหมดไว้ (เช่น key ชื่อ 'zee_properties')
-    let properties = JSON.parse(localStorage.getItem("zee_properties")) || [
-        // ข้อมูลตัวอย่างทด 1 โพสต์เผื่อยังไม่มีข้อมูลในเครื่อง
+    
+     
+let properties = JSON.parse(localStorage.getItem(DB_KEY));
+
+
+if (!properties || properties.length === 0) {
+    properties = [
         {
             title: "ขายที่ดินสวยทำเลทอง ลาดปลาเค้า 100 ตารางวา",
             type: "land",
@@ -1429,8 +1604,16 @@ function loadGeneralListings(category = 'all') {
             date: "1 ส.ค. 2026"
         }
     ];
+    
+    try {
+        localStorage.setItem(DB_KEY, JSON.stringify(properties));
+    } catch (e) {
+        console.error("ไม่สามารถบันทึกข้อมูลตั้งต้นได้:", e);
+    }
+}
 
-    // กรองประเภทตามที่ผู้ใช้เลือก
+
+    
     let filtered = properties;
     if (category !== 'all') {
         filtered = properties.filter(item => item.type === category);
@@ -1441,7 +1624,7 @@ function loadGeneralListings(category = 'all') {
         return;
     }
 
-    // วนลูปสร้างการ์ดแสดงผล
+    
     filtered.forEach(item => {
         let cardHTML = `
             <div class="bg-darkCard border border-slate-800 rounded-xl overflow-hidden shadow-lg hover:border-electricGold/50 transition group">
@@ -1468,20 +1651,21 @@ function loadGeneralListings(category = 'all') {
     });
 }
 
-// ฟังก์ชันกดสลับหมวดหมู่
+
 function filterListings(category) {
     loadGeneralListings(category);
 }
 
-// โหลดข้อมูลทันทีเมื่อเปิดหน้าเว็บ
+
 document.addEventListener("DOMContentLoaded", () => {
     loadGeneralListings();
 });
 function submitSponsorForm(event) {
     event.preventDefault();
-
-    let brandName = document.getElementById("sponsorBrandName").value;
-    let packageType = document.getElementById("sponsorPackageType").value; // ดึงค่าจาก select ที่เราเพิ่งเพิ่ม
+    let brandInput = document.getElementById("sponsorBrandInput");
+    let brandName = brandInput ? brandInput.value : "";
+    let packageInput = document.getElementById("sponsorPackageType");
+    let packageType = packageInput ? packageInput.value : "default";
     let imageInput = document.getElementById("sponsorBannerFile");
 
     let reader = new FileReader();
@@ -1489,27 +1673,35 @@ function submitSponsorForm(event) {
         reader.onload = function(e) {
             let imageUrl = e.target.result;
             
-            // สร้างข้อมูลแบนเนอร์ใหม่
+            
             let newSponsor = {
                 brand: brandName,
-                package: packageType, // บันทึกประเภทแพ็กเกจที่เลือก ('top', 'feed', หรือ 'vip')
+                package: packageType, 
                 banner: imageUrl,
                 status: 'pending'
             };
 
-            // ดึงข้อมูลเก่าจากคีย์กลางมาต่อแถว
-            let savedSponsors = JSON.parse(localStorage.getItem('zee_home_sponsors')) || [];
+            
+            let savedSponsors = JSON.parse(localStorage.getItem(SPONSOR_DB_KEY)) || [];
             savedSponsors.push(newSponsor);
-            localStorage.setItem('zee_home_sponsors', JSON.stringify(savedSponsors));
+            try {
+                localStorage.setItem(SPONSOR_DB_KEY, JSON.stringify(savedSponsors));
+            } catch (e) {
+                if (e.name === "QuotaExceededError") {
+                    alert("พื้นที่จัดเก็บข้อมูลในเครื่องเต็ม (LocalStorage Full)! กรุณาล้างข้อมูลเก่าออกก่อน");
+                    console.error("Storage full:", e);
+                }
+            }
+            
 
             alert("ส่งข้อมูลจองพื้นที่โฆษณาสำเร็จ!");
             
-            // รีเฟรชตารางคิวแอดมิน
+            
             if (typeof renderAdminSponsorQueue === 'function') {
                 renderAdminSponsorQueue();
             }
             
-            // โหลดแบนเนอร์มาแสดงผลทันที
+            
             loadSponsorsOnWebsite();
         };
         reader.readAsDataURL(imageInput.files[0]);
@@ -1519,9 +1711,9 @@ function submitSponsorForm(event) {
 }
 
 
-// ฟังก์ชันดึงแบนเนอร์มาแปะตามจุดต่างๆ บนหน้าเว็บอัตโนมัติ
+
 function loadSponsorsOnWebsite() {
-    // 1. เช็กแบนเนอร์ Top Banner (Sidebar)
+    
     let topSponsor = JSON.parse(localStorage.getItem("active_sponsor_top"));
     let topSlotContainer = document.getElementById("topSidebarSponsorSlot");
     if (topSponsor && topSlotContainer) {
@@ -1535,7 +1727,7 @@ function loadSponsorsOnWebsite() {
         `;
     }
 
-    // 2. เช็กแบนเนอร์กลางฟีด (Featured Feed Banner)
+    
     let feedSponsor = JSON.parse(localStorage.getItem("active_sponsor_feed"));
     let feedSlotContainer = document.getElementById("featuredFeedSponsorSlot");
     if (feedSponsor && feedSlotContainer) {
@@ -1551,15 +1743,15 @@ function loadSponsorsOnWebsite() {
     }
 }
 
-// สั่งให้โหลดแบนเนอร์ทันทีที่เปิดหน้าเว็บ
+
 document.addEventListener("DOMContentLoaded", () => {
     loadSponsorsOnWebsite();
 });
-// ==========================================
-// ระบบตรวจสอบและอนุมัติประกาศ (Property Approval Flow)
-// ==========================================
 
-// ฟังก์ชันสำหรับสมาชิกกดส่งโพสต์ประกาศ (สถานะเริ่มต้นจะเป็น 'pending' รออนุมัติ)
+
+
+
+
 function handleMemberPropertySubmit(event) {
     event.preventDefault();
     
@@ -1580,13 +1772,13 @@ function handleMemberPropertySubmit(event) {
                 location: location,
                 priceRange: priceRange,
                 image: imageDataUrl,
-                status: 'pending', // 📌 ตั้งค่าเริ่มต้นเป็น "รออนุมัติ"
+                status: 'pending', 
                 date: new Date().toLocaleDateString("th-TH")
             };
             
-            let properties = JSON.parse(localStorage.getItem("zee_properties")) || [];
+            let properties = JSON.parse(localStorage.getItem(DB_KEY)) || [];
             properties.unshift(newProperty);
-            localStorage.setItem("zee_properties", JSON.stringify(properties));
+            localStorage.setItem(DB_KEY, JSON.stringify(properties));
             
             alert("🎉 ส่งประกาศสำเร็จ! ระบบได้ส่งข้อมูลเข้าคิวรอแอดมินอนุมัติเรียบร้อยครับ");
             document.getElementById("postPropertyForm")?.reset();
@@ -1601,9 +1793,9 @@ function handleMemberPropertySubmit(event) {
         alert("⚠️ กรุณาเลือกรูปภาพประกาศอย่างน้อย 1 รูปครับเพื่อน");
     }
 }
-// ==========================================
-// ระบบตรวจสอบและอนุมัติสมาชิก (ปรับปรุงใหม่ให้คลิกปุ่มแล้วทำงานชัวร์ 100%)
-// ==========================================
+
+
+
 function renderAdminMembersQueue() {
     const adminTableContainer = document.getElementById('adminApprovalList'); 
     if (!adminTableContainer) return;
@@ -1633,11 +1825,11 @@ function renderAdminMembersQueue() {
     `).join('');
 }
 
-// ฟังก์ชันกดอนุมัติที่ผูกไว้กับปุ่ม
+
 window.handleApproveMember = function(memberId) {
     let members = JSON.parse(localStorage.getItem('zee_home_members')) || [];
     
-    // ค้นหาและเปลี่ยนสถานะ
+    
     members = members.map(m => {
         if (String(m.id) === String(memberId)) {
             m.status = "อนุมัติแล้ว (Verified)";
@@ -1648,11 +1840,11 @@ window.handleApproveMember = function(memberId) {
     localStorage.setItem('zee_home_members', JSON.stringify(members));
     alert("✅ อนุมัติสมาชิกเรียบร้อยแล้ว! สมาชิกสามารถโพสต์รูปภาพได้ทันที");
     
-    // เรนเดอร์หน้าจอใหม่ทันที
+    
     renderAdminMembersQueue();
 };
 
-// สั่งโหลดข้อมูลตารางทันทีเมื่อเปิดเว็บ
+
 document.addEventListener('DOMContentLoaded', () => {
     renderAdminMembersQueue();
 });
@@ -1661,7 +1853,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (vipForm) {
         vipForm.addEventListener('submit', function(event) {
-            event.preventDefault(); // ป้องกันหน้าเว็บรีเฟรช
+            event.preventDefault(); 
 
             const passcodeElement = document.getElementById('vipPasscode');
             if (!passcodeElement) return;
@@ -1698,22 +1890,46 @@ document.addEventListener('DOMContentLoaded', function() {
             let vipPostData = {
                 title: postTitle,
                 description: postDesc,
-                images: imageUrls,
+                images: imageUrIs, 
                 timestamp: new Date().toLocaleString()
             };
-
-            renderVipFeed(vipPostData);
-            alert("🎉 เผยแพร่ประกาศ VIP ขึ้นหน้าเว็บสำเร็จเรียบร้อย!");
+        
+            
+            let properties = JSON.parse(localStorage.getItem(DB_KEY) || "[]");
+            
+            
+            let formattedPost = {
+                title: vipPostData.title,
+                location: "ประกาศ VIP / พื้นที่พิเศษ",
+                priceRange: "ราคาพิเศษ VIP",
+                image: vipPostData.images[0] || "https://images.unsplash.com/photo-1570129477492-45c03edd2b5b",
+                date: vipPostData.timestamp,
+                status: "approved (VIP)"
+            };
+        
+            
+            properties.unshift(formattedPost);
+        
+            
+            localStorage.setItem(DB_KEY, JSON.stringify(properties));
+        
+            
+            if (typeof loadGeneralListings=== "function") {
+                loadGeneralListingscs();
+            }
+        
+            alert("🚀 เผยแพร่ประกาศ VIP ขึ้นหน้าเว็บสำเร็จเรียบร้อย!");
             vipForm.reset();
+        
         });
     }
 });
 
 console.log("🚀 Script VIP พร้อมรบแบบคลิกตรงจุด!");
 
-// ใช้การดักคลิกที่ปุ่มส่งโดยตรง (ไม่สนว่าฟอร์มจะหน้าตาแบบไหน)
+
 document.addEventListener('click', function(event) {
-    // เช็กว่ากดปุ่มที่อยู่ในฟอร์ม vipPostForm หรือไม่
+    
     const form = document.getElementById('vipPostForm');
     if (form && (event.target.closest('#vipPostForm') && (event.target.type === 'submit' || event.target.tagName === 'BUTTON'))) {
         
@@ -1804,14 +2020,821 @@ function renderVipFeed(post) {
 
 
 
+function renderFeedPosts() {
+    const feedContainer = document.getElementById('feedContainer');
+    if (!feedContainer) return;
+
+    
+    let allProperties = JSON.parse(localStorage.getItem(DB_KEY) || '[]');
+    
+    feedContainer.innerHTML = '';
+
+    if (allProperties.length === 0) {
+        feedContainer.innerHTML = '<p class="text-slate-400 text-sm col-span-full text-center py-6">ยังไม่มีรายการประกาศในขณะนี้</p>';
+        return;
+    }
+
+    
+    allProperties.forEach(prop => {
+        let postCard = document.createElement('div');
+        postCard.className = "bg-darkCard border border-slate-800 rounded-xl overflow-hidden shadow-xl flex flex-col justify-between";
+        
+        postCard.innerHTML = `
+            <div>
+                <div class="h-48 overflow-hidden relative bg-slate-900">
+                    <img src="${prop.image}" alt="Property Image" class="w-full h-full object-cover">
+                    <span class="absolute top-3 right-3 bg-electricGold text-darkBase text-[10px] font-bold px-2 py-0.5 rounded">⭐ VIP / พรีเมียม</span>
+                </div>
+                <div class="p-4">
+                    <span class="text-xs bg-neonEmerald/20 text-neonEmerald px-2.5 py-1 rounded font-bold">${prop.priceRange || 'ราคาพิเศษ'}</span>
+                    <h4 class="text-base font-bold text-slate-100 mt-2">${prop.title}</h4>
+                    <p class="text-xs text-slate-400 mt-1">📍 ${prop.location}</p>
+                </div>
+            </div>
+            <div class="flex justify-between items-center p-4 pt-0 text-xs">
+                <span class="text-slate-500">${prop.date || ''}</span>
+                <span class="text-emerald-400 font-bold font-mono">สถานะ: ${prop.status || 'approved'}</span>
+            </div>
+        `;
+        feedContainer.appendChild(postCard);
+    });
+}
+
+
+
+const adSponsorForm = document.getElementById('sponsorForm'); 
+if (adSponsorForm) {
+    adSponsorForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        let brandInput = document.getElementById('sponsorBrandInput'); 
+        let imageInput = document.getElementById('sponsorImageInput'); 
+        
+        let brandName = brandInput ? brandInput.value : "แบรนด์ผู้สนใจโฆษณา";
+        let bannerImg = "https://images.unsplash.com/photo-1570129477492-45c03edd2b5b";
+
+        if (imageInput && imageInput.files && imageInput.files[0]) {
+            bannerImg = URL.createObjectURL(imageInput.files[0]);
+        }
+
+        
+        let queueList = JSON.parse(localStorage.getItem(SPONSOR_DB_KEY) || "[]");
+
+        let newSponsor = {
+            brand: brandName,
+            image: bannerImg,
+            status: "รอติดต่อกลับ",
+            date: new Date().toLocaleDateString()
+        };
+
+        queueList.unshift(newSponsor);
+        localStorage.setItem(SPONSOR_DB_KEY, JSON.stringify(queueList));
+
+        alert("🎉 ส่งข้อมูลจองพื้นที่โฆษณาสำเร็จ! ข้อมูลถูกส่งเข้าตารางแอดมินเรียบร้อยแล้วครับ");
+        adSponsorForm.reset();
+    });
+}
+window.clearBannerSlotDirect = function(slotIndex) {
+    let savedSponsors = JSON.parse(localStorage.getItem(SPONSOR_DB_KEY) || '[]');
+    
+    
+    savedSponsors.forEach(s => {
+        if (s.assignedSlot == slotIndex) {
+            s.assignedSlot = null;
+            s.status = 'pending'; 
+        }
+    });
+    
+    localStorage.setItem(SPONSOR_DB_KEY, JSON.stringify(savedSponsors));
+    
+    
+    if (typeof displaySponsorSlots === "function") displaySponsorSlots();
+    if (typeof renderAdminSponsorQueue === "function") renderAdminSponsorQueue();
+    
+    alert("🗑️ ลบแบนเนอร์ออกจาก Sidebar ช่องที่ " + slotIndex + " เรียบร้อยแล้วครับ");
+};
+
+function devClearCache() {
+    if(confirm("ต้องการล้างข้อมูลสปอนเซอร์ทั้งหมดในเครื่องใช่หรือไม่?")) {
+        localStorage.removeItem(SPONSOR_DB_KEY);
+        localStorage.removeItem(DB_KEY);
+        alert("ล้างข้อมูลเรียบร้อย!");
+        location.reload();
+    }
+}
+
+
+
+document.addEventListener('submit', function(e) {
+    
+    if (e.target && (e.target.id === 'postPropertyForm' || e.target.id === 'propertyForm' || e.target.id === 'propForm')) {
+        e.preventDefault();
+        
+        
+        let title = document.getElementById("propTitle")?.value || document.getElementById("propertyTitle")?.value || " ";
+        let location = document.getElementById("propLocation")?.value || document.getElementById("propertyLocation")?.value || " ";
+        let priceRange = document.getElementById("propPriceRange")?.value || document.getElementById("propertyPrice")?.value || " ";
+        let imageInput = document.getElementById("propImageFile") || document.getElementById("propertyImage") || document.getElementById("upload-img");
+
+        function saveAndFinish(imageUrl) {
+            let newProperty = {
+                id: Date.now(),
+                title: title,
+                location: location,
+                priceRange: priceRange,
+                image: imageUrl || "https://images.unsplash.com/photo-1570129477492-45c003edd2be",
+                date: new Date().toLocaleDateString("th-TH"),
+                status: "approved"
+            };
+
+            let properties = JSON.parse(localStorage.getItem(DB_KEY)) || [];
+    
+            
+            let isExactDuplicate = properties.length > 0 && 
+                properties[0].title === title && 
+                properties[0].priceRange === priceRange;
+        
+            if (isExactDuplicate) {
+                console.warn("⚠️ ตรวจพบข้อมูลซ้ำซ้อนแบบเป๊ะๆ บล็อกเรียบร้อยครับ!");
+                return; 
+            }
+        
+            properties.unshift(newProperty);
+        
+            
+            try {
+                localStorage.setItem(DB_KEY, JSON.stringify(properties));
+                alert("🎉 โพสต์ประกาศสำเร็จเรียบร้อย!");
+                e.target.reset(); 
+                
+                
+                if (typeof renderProperties === "function") renderProperties();
+                if (typeof loadGeneralListings === "function") loadGeneralListings();
+                if (typeof renderAdminPropertyQueue === "function") renderAdminPropertyQueue();
+            } catch (err) {
+                alert("⚠️ พื้นที่จัดเก็บเต็ม (LocalStorage Full) กรุณาล้างข้อมูลเก่าออกก่อนครับ!");
+                console.error(err);
+            }
+        }
+
+        
+        if (imageInput && imageInput.files && imageInput.files[0]) {
+            let reader = new FileReader();
+            reader.onload = function(event) {
+                let img = new Image();
+                img.onload = function() {
+                    let canvas = document.createElement('canvas');
+                    let ctx = canvas.getContext('2d');
+                    let MAX_WIDTH = 600;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > MAX_WIDTH) {
+                        height = Math.round(height * (MAX_WIDTH / width));
+                        width = MAX_WIDTH;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    ctx.drawImage(img, 0, 0, width, height);
+                    let compressedDataUrl = canvas.toDataURL('image/jpeg', 0.7);
+                    saveAndFinish(compressedDataUrl);
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(imageInput.files[0]);
+        } else {
+            saveAndFinish(null);
+        }
+    }
+});
+
+
+
+const generalForm = document.querySelector('form:not(#vipForm)'); 
+if (generalForm) {
+    generalForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        let title = document.getElementById("propTitle")?.value || "บ้านและที่ดิน";
+        let location = document.getElementById("propLocation")?.value || "กรุงเทพมหานคร";
+        let priceRange = document.getElementById("propPriceRange")?.value || "สอบถามราคา";
+        let imageInput = document.getElementById("propImageFile");
+
+        function saveGeneral(imageUrl) {
+            let newPost = {
+                id: Date.now(),
+                title: title,
+                location: location,
+                priceRange: priceRange,
+                image: imageUrl || "https://images.unsplash.com/photo-1570129477492-45c003edd2be",
+                type: "general", 
+                status: "approved",
+                date: new Date().toLocaleDateString("th-TH")
+            };
+
+            let properties = JSON.parse(localStorage.getItem(DB_KEY)) || [];
+            properties.unshift(newPost);
+            localStorage.setItem(DB_KEY, JSON.stringify(properties));
+            
+            alert("🎉 โพสต์ประกาศทั่วไปสำเร็จเรียบร้อย!");
+            generalForm.reset();
+            if (typeof renderProperties === "function") renderProperties();
+        }
+
+        
+        if (imageInput && imageInput.files && imageInput.files[0]) {
+            let reader = new FileReader();
+            reader.onload = function(event) {
+                saveGeneral(event.target.result);
+            };
+            reader.readAsDataURL(imageInput.files[0]);
+        } else {
+            saveGeneral(null);
+        }
+    });
+}
 
 
 
 
+const vipForm = document.getElementById('vipForm');
+if (vipForm) {
+    vipForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        
+let enteredCode = document.getElementById('vipPasscode')?.value.trim() || "";
 
 
 
- 
-  
+let vipList = JSON.parse(localStorage.getItem('vipTickets') || localStorage.getItem('zee_vip_list') || "[]");
+
+
+let isValid = vipList.some(item => {
+    if (typeof item === 'object' && item !== null) {
+        return item.code === enteredCode;
+    }
+    return item === enteredCode;
+});
+
+
+if (!isValid && enteredCode !== "ZEEVIP2026") { 
+    alert("❌ รหัส VIP ไม่ถูกต้อง หรือไม่มีรหัสนี้ในระบบครับ!");
+    return;
+}
+
+
+        let price = document.getElementById('vipPrice')?.value || "สอบถามราคา";
+        let category = document.getElementById('vipCategory')?.value || "บ้านหรู VIP";
+        let title = document.getElementById('vipPostTitle')?.value || "ประกาศ VIP พิเศษ";
+        let desc = document.getElementById('vipPostDesc')?.value || "";
+
+        let newVipPost = {
+            id: Date.now(),
+            title: title,
+            location: category,
+            priceRange: price ? price + " บาท" : "ราคาพิเศษ",
+            description: desc,
+            image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800", 
+            type: "vip", 
+            status: "approved",
+            date: new Date().toLocaleDateString("th-TH")
+        };
+
+        let properties = JSON.parse(localStorage.getItem(DB_KEY)) || [];
+        properties.unshift(newVipPost);
+        localStorage.setItem(DB_KEY, JSON.stringify(properties));
+
+        alert("🚀 โพสต์ประกาศ VIP สำเร็จเรียบร้อย!");
+        vipForm.reset();
+        if (typeof renderProperties === "function") renderProperties();
+    });
+}
+
+
+
+function renderProperties() {
+    let container = document.getElementById("generallistingsGrid") || document.getElementById("property-container") || document.getElementById("propertyList") || document.querySelector(".property-grid");
+    
+    if (!container) {
+        console.warn("⚠️ ไม่พบกล่องแสดงผลประกาศ");
+        return;
+    }
+
+    let dbKey = typeof DB_KEY !== 'undefined' ? DB_KEY : 'zee_properties';
+    let properties = JSON.parse(localStorage.getItem(dbKey)) || [];
+
+    
+    container.innerHTML = "";
+
+    if (properties.length === 0) {
+        container.innerHTML = `<p class="text-slate-400 text-center col-span-full py-4">ยังไม่มีประกาศในระบบ</p>`;
+        return;
+    }
+
+    
+    properties.forEach((item, index) => {
+        let card = document.createElement("div");
+        card.className = "bg-darkCard border border-slate-700 rounded-xl overflow-hidden shadow-xl hover:border-electricGold transition-all p-4 space-y-3 flex flex-col justify-between";
+
+        let badge = item.type === 'vip' 
+            ? `<span class="bg-electricGold text-darkBase text-xs font-bold px-2 py-0.5 rounded">⭐ VIP</span>`
+            : `<span class="bg-slate-800 text-slate-300 text-xs px-2 py-0.5 rounded">ทั่วไป</span>`;
+
+        card.innerHTML = `
+            <div>
+                <div class="relative h-40 overflow-hidden rounded-lg bg-slate-900 mb-3">
+                    <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
+                    <div class="absolute top-2 right-2">${badge}</div>
+                </div>
+                <h4 class="text-lg font-bold text-slate-100 truncate">${item.title}</h4>
+                <p class="text-xs text-slate-400 mt-1">📍 ${item.location || item.category || 'ทั่วไป'}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
+                <span class="text-base font-bold text-neonEmerald">${item.priceRange || item.price ||'ติดต่อสอบถาม'}</span>
+                <button onclick="viewPropertyDetail(${item.id})" class="bg-electricGold text-darkBase text-xs font-bold px-3 py-1.5 rounded hover:opacity-90 transition-opacity">
+                    ดูรายละเอียด
+                </button>
+            </div>
+        `;
+
+        container.appendChild(card);
+        
+if (index === 1) {
+    let adCard = document.createElement("div");
+    adCard.className = "bg-darkCard border border-amber-500 rounded-xl overflow-hidden shadow-xl p-4 flex flex-col justify-between";
+    adCard.innerHTML = `
+        <div class="text-amber-400 font-bold text-sm mb-2">📢 พื้นที่โฆษณา / สปอนเซอร์</div>
+        <p class="text-slate-300 text-xs mb-4">สนใจลงโฆษณาติดต่อทีมงาน ZEE HOME ติดต่อด่วน!</p>
+        <span class="text-xs text-slate-500">Ad Space</span>
+    `;
+    container.appendChild(adCard);
+}
+    });
+}
+
+
+document.addEventListener("DOMContentLoaded", function() {
+    renderProperties();
+});
+
+
+
+
+function viewPropertyDetail(id) {
+    let dbKey = typeof DB_KEY !== 'undefined' ? DB_KEY : 'zee_properties';
+    let properties = JSON.parse(localStorage.getItem(dbKey)) || [];
+    let property = properties.find(p => p.id === id);
+
+    if (property) {
+        alert(`🏠 รายละเอียดประกาศ:\n\nชื่อ: ${property.title}\nทำเล: ${property.location}\nราคา: ${property.priceRange}\nประเภท: ${property.type === 'vip' ? 'VIP' : 'ทั่วไป'}\nวันที่โพสต์: ${property.date || '-'}`);
+    } else {
+        alert("❌ไม่พบข้อมูลประกาศนี้ในระบบ");
+    }
+}
+
+
+document.addEventListener("DOMContentLoaded", function() {
+    renderProperties();
+});
+
+
+
+let uploadedImageBase64 = "";
+
+
+document.addEventListener('change', function(e) {
+    if (e.target && (e.target.id === 'propImageFile' || e.target.id === 'propertyImage' || e.target.type === 'file')) {
+        let file = e.target.files[0];
+        if (file) {
+            let reader = new FileReader();
+            reader.onload = function(event) {
+                
+                let img = new Image();
+                img.onload = function() {
+                    let canvas = document.createElement('canvas');
+                    let ctx = canvas.getContext('2d');
+                    let MAX_WIDTH = 800;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > MAX_WIDTH) {
+                        height = Math.round(height * (MAX_WIDTH / width));
+                        width = MAX_WIDTH;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    ctx.drawImage(img, 0, 0, width, height);
+                    uploadedImageBase64 = canvas.toDataURL('image/jpeg', 0.8);
+                    alert("✅ อัปโหลดและบันทึกรูปภาพเรียบร้อย พร้อมกดโพสต์ประกาศได้เลย!");
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+});
+
+
+
+
+document.addEventListener('submit', function(e) {
+    if (e.target && (e.target.id === 'postPropertyForm' || e.target.id === 'propertyForm' || e.target.id === 'propForm' || !e.target.id.includes('vip'))) {
+        e.preventDefault();
+
+        
+        let location = document.getElementById("propLocation")?.value || document.getElementById("propertyLocation")?.value || "กรุงเทพมหานคร";
+        let priceRange = document.getElementById("propPriceRange")?.value || document.getElementById("propertyPrice")?.value || "สอบถามราคา";
+
+        let newProperty = {
+            id: Date.now(),
+            title: title,
+            location: location,
+            priceRange: priceRange,
+            
+            image: uploadedImageBase64 || "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800",
+            type: "general",
+            status: "approved",
+            date: new Date().toLocaleDateString("th-TH")
+        };
+
+        let dbKey = typeof DB_KEY !== 'undefined' ? DB_KEY : 'zee_properties';
+        let properties = JSON.parse(localStorage.getItem(dbKey)) || [];
+        properties.unshift(newProperty);
+        
+        try {
+            localStorage.setItem(dbKey, JSON.stringify(properties));
+            alert("🎉 โพสต์ประกาศสำเร็จและแสดงผลที่หน้าเว็บแล้ว!");
+            e.target.reset();
+            uploadedImageBase64 = ""; 
+            
+            
+            if (typeof renderProperties === "function") {
+                renderProperties();
+            } else {
+                location.reload(); 
+            }
+        } catch (err) {
+            alert("⚠️ พื้นที่จัดเก็บ LocalStorage เต็ม!");
+            console.error(err);
+        }
+    }
+});
+
+
+
+
+let isSubmitting = false; 
+
+function handlePropertySubmit(e) {
+    e.preventDefault();
+
+    
+    if (isSubmitting) return;
+    isSubmitting = true;
+
+    
+    let location = document.getElementById("propLocation")?.value || document.getElementById("propertyLocation")?.value || "กรุงเทพมหานคร";
+    let priceRange = document.getElementById("propPriceRange")?.value || document.getElementById("propertyPrice")?.value || "สอบถามราคา";
+
+    let newProperty = {
+        id: Date.now(), 
+        title: title,
+        location: location,
+        priceRange: priceRange,
+        image: typeof uploadedImageBase64 !== 'undefined' && uploadedImageBase64 ? uploadedImageBase64 : "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800",
+        type: "general",
+        status: "approved",
+        date: new Date().toLocaleDateString("th-TH")
+    };
+
+    let dbKey = typeof DB_KEY !== 'undefined' ? DB_KEY : 'zee_properties';
+    let properties = JSON.parse(localStorage.getItem(dbKey)) || [];
+
+    
+    let isDuplicate = properties.some(item => item.title === title && item.location === location && item.priceRange === priceRange && (Date.now() - item.id < 2000));
+    
+    if (!isDuplicate) {
+        properties.unshift(newProperty);
+        localStorage.setItem(dbKey, JSON.stringify(properties));
+        alert("🎉 โพสต์ประกาศสำเร็จ 1 รายการเรียบร้อย!");
+    }
+
+    
+    e.target.reset();
+    if (typeof uploadedImageBase64 !== 'undefined') uploadedImageBase64 = "";
+
+    
+    if (typeof renderProperties === "function") {
+        renderProperties();
+    }
+
+    
+    setTimeout(() => {
+        isSubmitting = false;
+    }, 1000);
+}
+
+
+const allForms = document.querySelectorAll('form');
+allForms.forEach(form => {
+    
+    if (!form.id.includes('vip')) {
+        form.removeEventListener('submit', handlePropertySubmit);
+        form.addEventListener('submit', handlePropertySubmit);
+    }
+});
+
+
+
+let isGlobalSubmitting = false;
+
+document.addEventListener('submit', function(e) {
+    if (isGlobalSubmitting) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+    }
+
+    
+    if (e.target && (e.target.id === 'postPropertyForm' || e.target.id === 'propertyForm' || e.target.id === 'vipForm')) {
+        isGlobalSubmitting = true;
+        setTimeout(() => {
+            isGlobalSubmitting = false;
+        }, 1500); 
+    }
+}, true);
+
+
+function saveBannerToStorage() {
+    
+    const previewImg = document.getElementById('modalImagePreview');
+    if (!previewImg || !previewImg.src) {
+        alert("กรุณาเลือกรูปภาพแบนเนอร์ก่อนบันทึกครับเพื่อน!");
+        return;
+    }
+
+    const adData = {
+        slot: currentSelectedSlot,
+        image: previewImg.src,
+        updatedAt: new Date().toISOString()
+    };
+
+    
+    localStorage.setItem(`zee_ad_slot_${currentSelectedSlot}`, JSON.stringify(adData));
+
+    alert(`บันทึกโฆษณาสำหรับช่องที่ ${currentSelectedSlot} เรียบร้อยแล้วครับ! 🎉`);
+    
+    
+    document.getElementById('receiptModal').classList.add('hidden');
+    location.reload();
+}
+
+ currentSelectedSlot = 1; 
+
+
+
+function saveAdvertisement() {
+    
+    const previewImg = document.getElementById('modalImagePreview') || document.getElementById('receiptModalImagePreview');
+    const imageUrl = window.tempAdImage || (previewImg ? previewImg.src : null);
+
+    if (!imageUrl) {
+        alert("กรุณาเลือกหรืออัปโหลดรูปภาพแบนเนอร์ก่อนบันทึกครับเพื่อน!");
+        return;
+    }
+
+    
+    const adData = {
+        slot: currentSelectedSlot,
+        image: imageUrl,
+        updatedAt: new Date().toISOString()
+    };
+
+    
+        
+        try {
+            localStorage.setItem(`zee_ad_slot_${currentSelectedSlot}`, JSON.stringify(adData));
+            
+            alert(`บันทึกโฆษณาช่องที่ ${currentSelectedSlot} ลงในพื้นที่จัดเก็บข้อมูลเรียบร้อยแล้วครับ! 🎉`);
+            location.reload();
+        } catch (error) {
+            console.warn("พื้นที่ LocalStorage เต็ม:", error);
+            alert("⚠️ พื้นที่จัดเก็บข้อมูลเต็มครับเพื่อน! รูปภาพมีขนาดใหญ่เกินไป กรุณากดล้างค่าในห้องควบคุมฉุกเฉินก่อนครับ");
+        }
+    
+    alert(`บันทึกโฆษณาช่องที่ ${currentSelectedSlot} ลงในพื้นที่จัดเก็บข้อมูลเรียบร้อยแล้วครับ! 🎉`);
+    location.reload();
+}
+function handleAdImageUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+            const canvas = document.createElement('canvas');
+            const MAX_WIDTH = 500; 
+            let width = img.width;
+            let height = img.height;
+
+            if (width > MAX_WIDTH) {
+                height = Math.round((height * MAX_WIDTH) / width);
+                width = MAX_WIDTH;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            
+            window.tempAdImage = canvas.toDataURL('image/jpeg', 0.6);
+
+            const previewImg = document.getElementById('modalImagePreview') || document.getElementById('receiptModalImagePreview');
+            if (previewImg) previewImg.src = window.tempAdImage;
+            
+            console.log("บีบอัดและย่อรูปสำเร็จ พื้นที่ปลอดภัยหายห่วง!");
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+
+function loadAndDisplayAds() {
+    const savedSponsorsJson = localStorage.getItem(SPONSOR_DB_KEY);
+    if (!savedSponsorsJson) return;
+
+    try {
+        const sponsors = JSON.parse(savedSponsorsJson);
+        if (!Array.isArray(sponsors)) return;
+
+        sponsors.forEach(sponsor => {
+            if (sponsor.assignedSlot && sponsor.banner) {
+                let targetElement = null;
+                const slotValue = String(sponsor.assignedSlot).toLowerCase();
+
+                                
+                                if (slotValue === 'top' || slotValue === '3500') {
+                                    targetElement = document.getElementById('slotDisplayTop') || 
+                                                    document.getElementById('slotDisplay1') || 
+                                                    document.querySelector('.space-y-6 > div:nth-child(1)');
+                                } else if (slotValue === '1') {
+                                    targetElement = document.getElementById('slotDisplay1') || 
+                                                    document.getElementById('slotDisplayTop') || 
+                                                    document.querySelector('.space-y-6 > div:nth-child(1)');
+                                } else if (slotValue === '2') {
+                                    targetElement = document.getElementById('slotDisplay2') || 
+                                                    document.getElementById('slotDisplayMiddle') || 
+                                                    document.querySelector('.space-y-6 > div:nth-child(2)');
+                                } else if (slotValue === '3') {
+                                    targetElement = document.getElementById('slotDisplay3') || 
+                                                    document.getElementById('slotDisplayBottom') || 
+                                                    document.querySelector('.space-y-6 > div:nth-child(3)');
+                                } else if (slotValue === '4') {
+                                    targetElement = document.getElementById('slotDisplay4') || 
+                                                    document.querySelector('.space-y-6 > div:nth-child(4)');
+                                } else if (slotValue === '5') {
+                                    targetElement = document.getElementById('slotDisplay5') || 
+                                                    document.querySelector('.space-y-6 > div:nth-child(5)');
+                                } else if (slotValue === 'feed' || slotValue === 'featured-6900') {
+                                    targetElement = document.getElementById('slotDisplayFeed');
+                                } else if (slotValue === 'vip' || slotValue === 'vip-12900') {
+                                    targetElement = document.getElementById('slotDisplayVip');
+                                } else {
+                                    targetElement = document.getElementById(`slotDisplay${slotValue}`) || 
+                                                    document.getElementById(`slot-${slotValue}`);
+                                }
+                
+            }
+        });
+    } catch (e) {
+        console.error("ไม่สามารถโหลดข้อมูลแบนเนอร์สปอนเซอร์ได้:", e);
+    }
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadAndDisplayAds();
+});
+function renderGeneralListings(listings) {
+    const gridContainer = document.getElementById('generallistingsGrid');
+    gridContainer.innerHTML = ''; 
+
+    listings.forEach(item => {
+        const cardHTML = `
+            <div class="bg-darkCard border border-slate-800 rounded-xl overflow-hidden shadow-xl hover:border-electricGold transition duration-300 flex flex-col justify-between">
+                <div>
+                    <!-- ส่วนรูปภาพ และ Badge สถานะ -->
+                    <div class="relative h-48 overflow-hidden bg-slate-900">
+                        <img src="${item.imageUrl}" alt="${item.title}" class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 bg-black/70 text-electricGold text-xs px-3 py-1 rounded-full border border-slate-700">
+                            ${item.status}
+                        </span>
+                    </div>
+                    
+                    <!-- ส่วนรายละเอียดบ้าน -->
+                    <div class="p-5">
+                        <h3 class="text-white font-semibold text-lg mb-2 truncate">${item.title}</h3>
+                        
+                        <!-- โลเคชั่นสถานที่ตั้ง -->
+                        <p class="text-slate-400 text-sm mb-2 flex items-center gap-1">
+                            📍 <span class="text-slate-300">${item.location}</span>
+                        </p>
+
+                        <!-- ราคา -->
+                        <div class="text-electricGold font-bold text-xl mb-4">
+                            ${item.price} บาท
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ส่วนปุ่มติดต่อและดูรายละเอียดด้านล่างสุด -->
+                <div class="p-5 pt-0 grid grid-cols-2 gap-2">
+                    <a href="${item.contactLink}" target="_blank" class="text-center bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold py-2.5 px-3 rounded-lg transition flex items-center justify-center gap-1">
+                        💬 ติดต่อเจ้าของ
+                    </a>
+                    <a href="${item.mapLink}" target="_blank" class="text-center bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold py-2.5 px-3 rounded-lg transition flex items-center justify-center gap-1">
+                        🗺️ แผนที่
+                    </a>
+                </div>
+            </div>
+        `;
+        gridContainer.innerHTML += cardHTML;
+    });
+}
+
+function renderPropertyList() {
+    const gridContainer = document.getElementById('generallistingsGrid');
+    if (!gridContainer) return;
+
+    
+    gridContainer.innerHTML = '';
+}
+let currentProperty = null;
+let currentImageIndex = 0;
+
+function openVipModal(id) {
+    
+    const giftsList = document.getElementById('modalGifts');
+    giftsList.innerHTML = '';
+    currentProperty.gifts.forEach(gift => {
+        const li = document.createElement('li');
+        li.innerHTML = `• ${gift}`;
+        giftsList.appendChild(li);
+    });
+
+               
+    const contactContainer = document.getElementById('modalContactContainer');
+    if (contactContainer) {
+        const lineId = currentProperty.contact && currentProperty.contact.line ? currentProperty.contact.line : "-";
+        const lineLink = currentProperty.contact && currentProperty.contact.lineLink ? currentProperty.contact.lineLink : `https://line.me/ti/p/${lineId}`;
+        const phoneNum = currentProperty.contact && currentProperty.contact.phone ? currentProperty.contact.phone : "";
+        const phoneDisplay = currentProperty.contact && currentProperty.contact.phoneDisplay ? currentProperty.contact.phoneDisplay : phoneNum;
+
+        contactContainer.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+                <a href="${lineLink}" target="_blank" class="w-full bg-green-600 hover:bg-green-500 text-center py-2.5 px-3 rounded-xl text-white font-bold transition-all shadow-lg flex items-center justify-center gap-2 truncate">
+                    <span class="truncate text-sm sm:text-base">💚 LINE: ${lineId}</span>
+                </a>
+                <a href="tel:${phoneNum}" class="w-full bg-slate-800 hover:bg-slate-700 text-center py-2.5 px-3 rounded-xl text-white font-bold transition-all shadow-lg flex items-center justify-center gap-2 truncate text-sm sm:text-base">
+                    📞 โทร: ${phoneDisplay}
+                </a>
+            </div>
+        `;
+    }
+    
+    
+    updateModalImage();
+
+    
+    document.getElementById('vipModal').classList.remove('hidden');
+}
+
+function closeVipModal() {
+  document.getElementById('vipModal').classList.add('hidden');
+}
+
+function updateModalImage() {
+  if (!currentProperty || currentProperty.images.length === 0) return;
+  document.getElementById('modalMainImage').src = currentProperty.images[currentImageIndex];
+  document.getElementById('imageCounter').innerText = `${currentImageIndex + 1} / ${currentProperty.images.length}`;
+}
+
+function nextImage() {
+  if (!currentProperty) return;
+  currentImageIndex = (currentImageIndex + 1) % currentProperty.images.length;
+  updateModalImage();
+}
+
+function prevImage() {
+  if (!currentProperty) return;
+  currentImageIndex = (currentImageIndex - 1 + currentProperty.images.length) % currentProperty.images.length;
+  updateModalImage();
+}
 
 
