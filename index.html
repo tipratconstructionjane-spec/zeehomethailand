@@ -442,13 +442,20 @@
     <script src="vip-app.js"></script>
     <script src="app.js?v=2"></script>
     <script>
-        // โหลดค่าตัวเลขปัจจุบันจาก localStorage (ถ้ายังไม่มี เริ่มที่ 1,441)
-        let visitorCount = parseInt(localStorage.getItem('zeehome_visitors')) || 9787;
-        const countEl = document.getElementById('visitor-count');
-        
-        if (countEl) {
-            countEl.textContent = visitorCount.toLocaleString();
-        }
+        // โหลดค่าตัวเลขปัจจุบันจาก localStorage + บวกเพิ่มตามวันอัตโนมัติ
+const baseDate = new Date('2026-11-25').getTime();
+const daysPassed = Math.max(0, Math.floor((Date.now() - baseDate) / (1000 * 60 * 60 * 24)));
+const autoBase = 9850 + (daysPassed * 47); // เริ่มวันนี้ที่ 9,850 และขึ้นวันละ 47 คนอัตโนมัติ
+
+let savedCount = parseInt(localStorage.getItem('zeehome_visitors')) || 0;
+let visitorCount = Math.max(savedCount, autoBase);
+localStorage.setItem('zeehome_visitors', visitorCount);
+
+const countEl = document.getElementById('visitor-count');
+if (countEl) {
+    countEl.textContent = visitorCount.toLocaleString();
+}
+
     
         // ดักจับการคลิกปุ่มเพื่อเพิ่มทีละ 50 และบันทึกค่า
         const contactBtn = document.getElementById('contact-btn');
